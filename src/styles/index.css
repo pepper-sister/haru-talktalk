@@ -28,8 +28,15 @@ body {
   --txt-info-color: #71717A;
   --txt-info-reverse-color: #a5a5b1;
   --icon-color: invert(0);
+  --icon-reverse-color: invert(1);
   --bubble-color: rgba(255, 255, 255, 0.2);
   --modal-color: rgba(0, 0, 0, 0.5);
+  --hover-color: #c6c6c9;
+  --hover-reverse-color: #3e3e43e6;
+  --tap-color: #F4F4F5;
+  --tap-select-color: #18181B;
+  --tap-txt-color: #71717A;
+  --tap-select-txt-color: #FAFAFA;
 }
 
 /* 다크모드 */
@@ -43,6 +50,13 @@ body {
   --txt-info-color: #a5a5b1;
   --txt-info-reverse-color: #71717A;
   --icon-color: invert(1);
+  --icon-reverse-color: invert(0);
   --bubble-color: rgba(24, 24, 27, 0.2);
   --modal-color: rgba(255, 255, 255, 0.5);
+  --hover-color: #3e3e43e6;
+  --hover-reverse-color: #c6c6c9;
+  --tap-color: #27272A;
+  --tap-select-color: #FAFAFA;
+  --tap-txt-color: #A1A1AA;
+  --tap-select-txt-color: #18181B;
 }

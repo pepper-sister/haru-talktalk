@@ -52,6 +52,10 @@ header {
   transition: opacity 0.3s ease, transform 0.6s ease;
 }
 
+.header__right__mode:hover {
+  background-color: var(--hover-color);
+}
+
 .visible {
   transform: rotate(360deg) scale(1);
 }
@@ -71,7 +75,15 @@ header {
   color: var(--txt-color);
 }
 
+.header__right__signin:hover {
+  background-color: var(--hover-color);
+}
+
 .header__right__signup {
   background-color: var(--bg-reverse-color);
   color: var(--txt-reverse-color);
+}
+
+.header__right__signup:hover {
+  background-color: var(--hover-reverse-color);
 }
