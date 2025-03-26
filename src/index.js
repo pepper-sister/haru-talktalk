@@ -1,14 +1,21 @@
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import ReactDOM from 'react-dom/client';
 import './styles/index.css';
 
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import App from './App';
-import Diary from "./pages/diary"
+import Home from './pages/home';
+import Chat from './pages/chat';
 
 const 페이지목록 = createBrowserRouter([
-  { path: "/", element: <App /> },
-  { path: "/diary", element: <Diary /> }
-])
+  {
+    path: "/",
+    element: <App />,
+    children: [
+      { path: "/", element: <Home /> },
+      { path: "/chat", element: <Chat /> }
+    ]
+  }
+]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<RouterProvider router={페이지목록}/>);
+root.render(<RouterProvider router={페이지목록} />);
