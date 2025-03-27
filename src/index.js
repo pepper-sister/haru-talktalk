@@ -5,6 +5,7 @@ import './styles/index.css';
 import App from './App';
 import Home from './pages/home';
 import Chat from './pages/chat';
+import Emotion from './pages/emotion';
 
 const 페이지목록 = createBrowserRouter([
   {
@@ -12,7 +13,8 @@ const 페이지목록 = createBrowserRouter([
     element: <App />,
     children: [
       { path: "/", element: <Home /> },
-      { path: "/chat", element: <Chat /> }
+      { path: "/chat", element: <Chat /> },
+      { path: "/emotion", element: <Emotion />}
     ]
   }
 ]);
