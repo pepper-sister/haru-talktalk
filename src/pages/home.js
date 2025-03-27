@@ -19,7 +19,8 @@ const Home = () => {
           onClick={() => navigate("/chat")}>
             일기 쓰기 시작하기</button>
           <button 
-          className='home__top__see'>
+          className='home__top__see'
+          onClick={() => navigate("/emotion")}>
             일기 보기</button>
         </div>
 
