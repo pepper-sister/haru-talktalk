@@ -38,49 +38,56 @@
   background-color: var(--bg-color);
 }
 
-.calendar .react-calendar__navigation__arrow {
+/* 캘린더 달 내비게이션 */
+.calendar .react-calendar__navigation__arrow, .calendar .react-calendar__navigation__label, .calendar .react-calendar__year-view__months__month {
   color: var(--txt-color);
 }
 
-.calendar .react-calendar__navigation__label {
-  color: var(--txt-color);
-}
-
+/* 캘린더 요일 */
 .calendar .react-calendar__month-view__weekdays__weekday {
   font-size: 12px;
   color: var(--txt-color);
 }
 
+/* 캘린더 요일 밑줄 없애기 */
 .calendar .react-calendar__month-view__weekdays__weekday abbr[title] {
   text-decoration: none;
 }
 
+/* 캘린더 날짜 */
 .calendar .react-calendar__tile {
   padding: 10px;
   font-size: 16px;
   text-align: center;
-  border-radius: 5px;
 }
 
+/* 캘린더 평일 날짜 */
 .calendar .react-calendar__month-view__days__day {
   color: var(--txt-color);
 }
 
+/* 캘린더 주말 날짜 */
 .calendar .react-calendar__month-view__days__day--weekend {
   color: #d10000;
 }
 
+/* 캘린더 전달, 다음달 날짜 */
 .calendar .react-calendar__month-view__days__day--neighboringMonth {
   color: #757575;
 }
 
-.calendar .react-calendar__tile--active {
+/* 캘린더 선택된 날짜 */
+.calendar .react-calendar__tile--active, .calendar .react-calendar__tile:enabled:focus, .calendar .react-calendar__tile:enabled:hover {
   background-color: var(--bg-reverse-color);
   color: var(--txt-reverse-color);
+  border-radius: 20px;
 }
 
-.calendar .react-calendar__tile:enabled:focus, .calendar .react-calendar__tile:enabled:hover {
-  background-color: red;
+/* 캘린더 오늘 날짜 */
+.calendar .react-calendar__tile--now {
+  background: none;
+  color: rgb(255, 204, 0);
+  font-weight: 800;
 }
 
 .calendar__right {
