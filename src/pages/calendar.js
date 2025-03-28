@@ -19,7 +19,7 @@ const Calendar = () => {
           />
         </div>
         <div className="calendar__right">
-        {date && <p>선택한 날짜: {date.toLocaleDateString()}</p>}
+          날짜를 선택하면 해당 일의 일기를 볼 수 있어요.
         </div>
       </div>
     </div>
