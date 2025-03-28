@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "../styles/diary.css";
 
 import send from "../assets/send.svg";
 import sea from "../assets/sea.png";
 
 const Diary = () => {
+  const navigate = useNavigate();
+  
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [dialogueCount, setDialogueCount] = useState(0);
@@ -110,7 +113,10 @@ const Diary = () => {
             </div>
             <div className="diary__modal__content__btn">
               <button className="diary__modal__content__savebtn">저장하기</button>
-              <button className="diary__modal__content__calbtn">달력보기</button>
+              <button
+              className="diary__modal__content__calbtn"
+              onClick={() => navigate("/emotion")}>
+                달력보기</button>
             </div>
           </div>
         </div>
