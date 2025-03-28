@@ -38,13 +38,21 @@
   background-color: var(--bg-color);
 }
 
-.calendar .react-calendar__navigation {
+.calendar .react-calendar__navigation__arrow {
   color: var(--txt-color);
 }
 
-.calendar .react-calendar__month-view__weekdays {
+.calendar .react-calendar__navigation__label {
+  color: var(--txt-color);
+}
+
+.calendar .react-calendar__month-view__weekdays__weekday {
   font-size: 12px;
   color: var(--txt-color);
+}
+
+.calendar .react-calendar__month-view__weekdays__weekday abbr[title] {
+  text-decoration: none;
 }
 
 .calendar .react-calendar__tile {
@@ -52,4 +60,35 @@
   font-size: 16px;
   text-align: center;
   border-radius: 5px;
+}
+
+.calendar .react-calendar__month-view__days__day {
+  color: var(--txt-color);
+}
+
+.calendar .react-calendar__month-view__days__day--weekend {
+  color: #d10000;
+}
+
+.calendar .react-calendar__month-view__days__day--neighboringMonth {
+  color: #757575;
+}
+
+.calendar .react-calendar__tile--active {
+  background-color: var(--bg-reverse-color);
+  color: var(--txt-reverse-color);
+}
+
+.calendar .react-calendar__tile:enabled:focus, .calendar .react-calendar__tile:enabled:hover {
+  background-color: red;
+}
+
+.calendar__right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  color: var(--txt-info-color);
+  gap: 10px;
 }
