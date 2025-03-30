@@ -87,3 +87,58 @@ header {
 .header__right__signup:hover {
   background-color: var(--hover-reverse-color);
 }
+
+/* 태블릿 반응형 */
+@media (max-width: 768px) {
+  header {
+    padding: 12px 36px;
+  }
+  
+  .header__left {
+    gap: 8px;
+  }
+  
+  .header__left__logo {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .header__right {
+    gap: 12px;
+  }
+}
+
+/* 핸드폰 반응형 */
+@media (max-width: 480px) {
+  header {
+    padding: 12px 16px;
+  }
+  
+  .header__left {
+    gap: 5px;
+  }
+  
+  .header__left__logo {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .header__left__name {
+    font-size: 18px;
+  }
+  
+  .header__right {
+    gap: 6px;
+  }
+  
+  .header__right__mode {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .header__right__signin, .header__right__signup {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
