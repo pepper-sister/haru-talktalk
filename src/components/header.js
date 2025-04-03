@@ -1,14 +1,17 @@
+import { useState, useEffect } from "react"
+import { useAuth } from "../contexts/AuthContext";
+import { Link } from 'react-router-dom'
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
-import { useState, useEffect } from "react"
-import { Link } from 'react-router-dom'
 import '../styles/header.css'
 
 const Header = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false)
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const { isLoggedIn, logout } = useAuth();
 
   useEffect(() => {
-    document.body.classList.add("light__mode"); // 기본값을 라이트 모드로 설정
+    document.body.classList.add("light__mode"); // 기본값: 라이트 모드
   }, []);
 
   const toggleDarkMode = () => {
@@ -36,11 +39,21 @@ const Header = () => {
           className={`header__right__mode ${isDarkMode ? "visible" : ""}`}
           onClick={toggleDarkMode}
         />
-        <button className="header__right__signin">로그인</button>
-        <button className="header__right__signup">회원가입</button>
+        {isLoggedIn ? (
+          <button className="header__right__logout" onClick={logout}>로그아웃</button>
+        ) : (
+          <>
+            <Link to="/signin">
+              <button className="header__right__signin">로그인</button>
+            </Link>
+            <Link to="/signup">
+              <button className="header__right__signup">회원가입</button>
+            </Link>
+          </>
+        )}
       </div>
     </header>
-  )
-}
+  );
+};
 
 export default Header;
