@@ -60,7 +60,7 @@ header {
   transform: rotate(360deg) scale(1);
 }
 
-.header__right__signin, .header__right__signup {
+.header__right__signin, .header__right__signup, .header__right__logout {
   height: 36px;
   padding: 0 12px;
   font-size: 14px;
@@ -79,12 +79,12 @@ header {
   background-color: var(--hover-color);
 }
 
-.header__right__signup {
+.header__right__signup, .header__right__logout {
   background-color: var(--bg-reverse-color);
   color: var(--txt-reverse-color);
 }
 
-.header__right__signup:hover {
+.header__right__signup:hover, .header__right__logout:hover {
   background-color: var(--hover-reverse-color);
 }
 
