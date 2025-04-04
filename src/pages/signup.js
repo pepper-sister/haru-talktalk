@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Link } from 'react-router-dom'
 import axios from "axios";
 import '../styles/signup.css'
@@ -13,6 +14,8 @@ const Signup = () => {
   const [pw1Error, setPw1Error] = useState("");
   const [pw2Error, setPw2Error] = useState("");
 
+   const navigate = useNavigate();
+
   // 오류 체크
   const errorCheck = async () => {
     let error = false;
@@ -21,8 +24,8 @@ const Signup = () => {
     if (email.trim() === "") {
       setEmailError("이메일을 입력해 주세요.");
       error = true;
-    } else if (!email.includes("@")) {
-      setEmailError("올바른 이메일을 입력해 주세요.");
+    } else if (!email.includes("@") || !email.includes(".")) {
+      setEmailError("유효한 이메일이 아닙니다.");
       error = true;
     } else {
       setEmailError("");
@@ -68,28 +71,24 @@ const Signup = () => {
         }
       );
 
-      if (response.status === 201) {
-        alert("회원가입이 완료되었습니다! 로그인 페이지로 이동해주세요.");
+      if (response.status === 204) {
+        alert("회원가입이 완료되었습니다! 로그인 페이지로 이동합니다.");
+        navigate("/signin")
       }
+      
     } catch (err) {
-      if (err.response && err.response.data) {
-        console.error("서버 응답 오류:", err.response.data);
-    
+      const status = err.response.status;
+        
+      if (status === 423) {
+        setEmailError("중복된 이메일입니다");
+      } else if (status === 422) {
+        setNameError("중복된 아이디입니다");
+      } else {
         const errorDetails = err.response.data.detail;
-        let errorMessage = "회원가입 실패:\n";
-    
-        if (Array.isArray(errorDetails)) {
-          errorMessage += errorDetails
-            .map(err => `위치: ${err.loc.join(" > ")}, 메시지: ${err.msg}`)
-            .join("\n");
-        } else {
-          errorMessage += "알 수 없는 오류 발생.";
-        }
-    
-        alert(errorMessage);
+        alert("회원가입 실패: " + errorDetails);
       }
     }
-  };
+  }  
 
   return (
     <div className="signup">
