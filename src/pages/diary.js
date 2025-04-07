@@ -74,8 +74,6 @@ const Diary = () => {
 
   return (
     <div className="diary">
-      <div className="diary__top">오늘 하루를 기록해보세요.</div>
-
       <div className="diary__middle">
         {messages.map((msg, index) => (
           <div key={index} className={`message ${msg.sender}`}>
