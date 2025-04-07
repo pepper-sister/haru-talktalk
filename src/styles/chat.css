@@ -42,3 +42,30 @@
   width: 100%;
   height: 100%;
 }
+
+/* 태블릿 반응형 */
+@media (max-width: 768px) {
+  .chat__tap {
+    width: 70%;
+  }
+
+  .chat__content {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* 핸드폰 반응형 */
+@media (max-width: 480px) {
+  .chat {
+    padding: 20px;
+  }
+
+  .chat__tap {
+    width: 100%;
+  }
+
+  .chat__tap__btn {
+    padding: 8px 8px;
+  }
+}

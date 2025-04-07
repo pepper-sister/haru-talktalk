@@ -98,4 +98,56 @@
   flex-grow: 1;
   color: var(--txt-info-color);
   gap: 10px;
+  padding: 10px;
+}
+
+/* 태블릿 반응형 */
+@media (max-width: 768px) {
+  .calendar {
+    padding: 20px;
+    margin-top: 28px;
+    width: 90%;
+  }
+  
+  .calendar__title {
+    font-size: 22px;
+  }
+
+  .calendar__content {
+    flex-direction: column;
+    margin: 16px 0px 0px;
+  }
+  
+  .calendar .react-calendar {
+    max-width: 100%;
+  }
+  
+  .calendar__right {
+    margin-top: 16px;
+    min-height: 200px;
+    text-align: center;
+  }
+}
+
+/* 핸드폰 반응형 */
+@media (max-width: 480px) {
+  .calendar {
+    padding: 16px;
+    margin-top: 24px;
+    width: 95%;
+  }
+  
+  .calendar__right {
+    margin-top: 12px;
+    min-height: 150px;
+  }
+
+  .calendar .react-calendar__navigation__arrow, .calendar .react-calendar__navigation__label, .calendar .react-calendar__year-view__months__month {
+    font-size: 12px;
+  }
+
+  .calendar .react-calendar__tile {
+    padding: 8px;
+    font-size: 14px;
+  }
 }

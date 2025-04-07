@@ -49,3 +49,31 @@
   width: 80%;
   height: 100%;
 }
+
+/* 태블릿 반응형 */
+@media (max-width: 768px) {
+  .emotion__tap {
+    width: 70%;
+  }
+
+  .emotion__content {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* 핸드폰 반응형 */
+@media (max-width: 480px) {
+  .emotion {
+    padding: 20px;
+  }
+
+  .emotion__tap {
+    width: 95%;
+  }
+
+  .emotion__tap__btn {
+    padding: 8px 8px;
+  }
+}
