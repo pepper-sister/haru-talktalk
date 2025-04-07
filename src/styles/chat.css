@@ -9,8 +9,15 @@
   background-color: var(--bg-color);
 }
 
+.chat__title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: var(--txt-color);
+}
+
 .chat__tap {
-  width: 32%;
+  width: 500px;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -46,7 +53,7 @@
 /* 태블릿 반응형 */
 @media (max-width: 768px) {
   .chat__tap {
-    width: 70%;
+    width: 400px;
   }
 
   .chat__content {
