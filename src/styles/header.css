@@ -136,7 +136,7 @@ header {
     height: 18px;
   }
   
-  .header__right__signin, .header__right__signup {
+  .header__right__signin, .header__right__signup, .header__right__logout {
     height: 30px;
     padding: 0 8px;
     font-size: 12px;
