@@ -79,39 +79,39 @@ const Diary = () => {
   };
 
   return (
-    <div className='diary'>
-      <div className='diary__middle'>
+    <div className="diary">
+      <div className="diary__middle">
         {messages.map((msg, index) => (
           <div key={index} className={`message ${msg.sender}`}>
             {msg.sender === 'bot' && (
-              <img className='diary__middle__logo' src='/logo.png' alt='bot' />
+              <img className="diary__middle__logo" src="/logo.png" alt="bot" />
             )}
             <span>{msg.text}</span>
           </div>
         ))}
       </div>
 
-      <div className='diary__bottom'>
+      <div className="diary__bottom">
         <textarea
-          className='diary__bottom__input'
-          placeholder='메시지를 입력하세요.'
+          className="diary__bottom__input"
+          placeholder="메시지를 입력하세요."
           value={input}
           // TODO: 엔터로 전송 추가하기
           onChange={(e) => setInput(e.target.value)}
         />
-        <div className='diary__bottom__send' onClick={sendMessage}>
-          <img src={send} className='diary__bottom__send__icon' alt='전송' />
+        <div className="diary__bottom__send" onClick={sendMessage}>
+          <img src={send} className="diary__bottom__send__icon" alt="전송" />
         </div>
       </div>
 
       {showModal && (
-        <div className='diary__modal'>
-          <img className='diary__modal__img' src={sea} alt='바다' />
-          <div className='diary__modal__content'>
-            <div className='diary__modal__content__title'>
-              <div className='diary__modal__content__date'>{date}</div>
-              <div className='diary__modal__content__mood'>{mood}</div>
-              <div className='diary__modal__content__detail'>
+        <div className="diary__modal">
+          <img className="diary__modal__img" src={sea} alt="바다" />
+          <div className="diary__modal__content">
+            <div className="diary__modal__content__title">
+              <div className="diary__modal__content__date">{date}</div>
+              <div className="diary__modal__content__mood">{mood}</div>
+              <div className="diary__modal__content__detail">
                 오늘은 날씨가 정말 좋았다.
                 <br />
                 그래서 친구들과 함께 바다에 놀러 갔다.
@@ -123,12 +123,12 @@ const Diary = () => {
                 이런 날이 자주 있었으면 좋겠다! 🌊☀️😊
               </div>
             </div>
-            <div className='diary__modal__content__btn'>
-              <button className='diary__modal__content__savebtn'>
+            <div className="diary__modal__content__btn">
+              <button className="diary__modal__content__savebtn">
                 저장하기
               </button>
               <button
-                className='diary__modal__content__calbtn'
+                className="diary__modal__content__calbtn"
                 onClick={() => navigate('/emotion')}
               >
                 달력보기
