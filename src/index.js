@@ -12,16 +12,16 @@ import Signup from './pages/signup';
 
 const 페이지목록 = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     element: <App />,
     children: [
-      { path: "/", element: <Home /> },
-      { path: "/chat", element: <Chat /> },
-      { path: "/emotion", element: <Emotion />},
-      { path: "signin", element: <Signin />},
-      { path: "signup", element: <Signup />}
-    ]
-  }
+      { path: '/', element: <Home /> },
+      { path: '/chat', element: <Chat /> },
+      { path: '/emotion', element: <Emotion /> },
+      { path: 'signin', element: <Signin /> },
+      { path: 'signup', element: <Signup /> },
+    ],
+  },
 ]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

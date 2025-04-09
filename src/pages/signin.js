@@ -1,49 +1,49 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
-import { Link } from 'react-router-dom'
-import '../styles/signin.css'
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { Link } from 'react-router-dom';
+import '../styles/signin.css';
 
 const Signin = () => {
-  const [name, setName] = useState("");
-  const [pw, setPw] = useState("");
-  const [nameError, setNameError] = useState("");
-  const [pwError, setPwError] = useState("");
-  const [loginError, setLoginError] = useState("");
-  
+  const [name, setName] = useState('');
+  const [pw, setPw] = useState('');
+  const [nameError, setNameError] = useState('');
+  const [pwError, setPwError] = useState('');
+  const [loginError, setLoginError] = useState('');
+
   const navigate = useNavigate();
   const { login } = useAuth();
 
   const errorCheck = async () => {
     let error = false;
-    setLoginError("");
+    setLoginError('');
 
-    if (name.trim() === "") {
-      setNameError("아이디를 입력해 주세요.");
+    if (name.trim() === '') {
+      setNameError('아이디를 입력해 주세요.');
       error = true;
     } else {
-      setNameError("");
+      setNameError('');
     }
 
-    if (pw.trim() === "") {
-      setPwError("비밀번호를 입력해 주세요.");
+    if (pw.trim() === '') {
+      setPwError('비밀번호를 입력해 주세요.');
       error = true;
     } else {
-      setPwError("");
+      setPwError('');
     }
 
     if (error) return;
 
     const formData = new URLSearchParams();
-    formData.append("grant_type", "password");
-    formData.append("username", name);
-    formData.append("password", pw);
+    formData.append('grant_type', 'password');
+    formData.append('username', name);
+    formData.append('password', pw);
 
     try {
-      const response = await fetch("http://3.39.129.12/api/user/login", {
-        method: "POST",
+      const response = await fetch('http://3.39.129.12/api/user/login', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
+          'Content-Type': 'application/x-www-form-urlencoded',
         },
         body: formData,
       });
@@ -52,42 +52,44 @@ const Signin = () => {
 
       if (response.ok) {
         login(data.access_token); // 로그인 true, token 저장
-        navigate("/");
+        navigate('/');
       } else {
-        setLoginError(data.message || "로그인에 실패했습니다.");
+        setLoginError(data.message || '로그인에 실패했습니다.');
       }
     } catch (error) {
-      setLoginError("서버와의 통신 중 오류가 발생했습니다.");
+      setLoginError('서버와의 통신 중 오류가 발생했습니다.');
     }
   };
 
   return (
-    <div className="signin">
-      <div className="signin__top">로그인</div>
-      <div className="signin__middle">
-        <input 
-          className="signin__input" 
-          type="text" 
-          placeholder="아이디를 입력해 주세요." 
+    <div className='signin'>
+      <div className='signin__top'>로그인</div>
+      <div className='signin__middle'>
+        <input
+          className='signin__input'
+          type='text'
+          placeholder='아이디를 입력해 주세요.'
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <div className="error">{nameError}</div>
-        <input 
-          className="signin__input" 
-          type="password" 
-          placeholder="비밀번호를 입력해 주세요." 
+        <div className='error'>{nameError}</div>
+        <input
+          className='signin__input'
+          type='password'
+          placeholder='비밀번호를 입력해 주세요.'
           value={pw}
           onChange={(e) => setPw(e.target.value)}
         />
-        <div className="error">{pwError}</div>
-        <button className="signin__btn" onClick={errorCheck}>로그인</button>
-        <div className="error">{loginError}</div>
+        <div className='error'>{pwError}</div>
+        <button className='signin__btn' onClick={errorCheck}>
+          로그인
+        </button>
+        <div className='error'>{loginError}</div>
       </div>
-      <div className="signin__bottom">
-        <div className="signin__bottom__info">계정이 없으신가요?</div>
-        <Link to="/signup">
-          <button className="signin__bottom__btn">회원가입</button>
+      <div className='signin__bottom'>
+        <div className='signin__bottom__info'>계정이 없으신가요?</div>
+        <Link to='/signup'>
+          <button className='signin__bottom__btn'>회원가입</button>
         </Link>
       </div>
     </div>

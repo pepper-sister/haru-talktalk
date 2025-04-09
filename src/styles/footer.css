@@ -167,54 +167,54 @@ footer {
   footer {
     padding: 36px;
   }
-  
+
   .footer__left {
     gap: 8px;
   }
-  
+
   .footer__logo {
     width: 28px;
   }
-  
+
   .footer__right {
     gap: 20px;
   }
-  
+
   .footer__bottom {
     font-size: 12px;
   }
-  
+
   .footer__modal__content {
     padding: 24px 32px;
     max-width: 350px;
   }
-  
+
   .footer__modal__title {
     font-size: 24px;
     margin-bottom: 20px;
   }
-  
+
   .footer__modal__person {
     min-width: 300px;
     padding: 16px 0px;
   }
-  
+
   .modal__person__img {
     height: 40px;
   }
-  
+
   .modal__person__info {
     padding-left: 20px;
   }
-  
+
   .modal__person__name {
     font-size: 16px;
   }
-  
+
   .modal__person__role {
     font-size: 14px;
   }
-  
+
   .footer__modal button {
     margin-top: 20px;
     padding: 10px 14px;
@@ -227,42 +227,42 @@ footer {
   footer {
     padding: 24px 16px;
   }
-  
+
   .footer__left {
     gap: 6px;
   }
-  
+
   .footer__logo {
     width: 26px;
   }
-  
+
   .footer__right {
     gap: 16px;
   }
-  
+
   .footer__modal__content {
     padding: 24px;
     max-width: 280px;
   }
-  
+
   .footer__modal__title {
     font-size: 22px;
     margin-bottom: 18px;
   }
-  
+
   .footer__modal__person {
     min-width: 230px;
     padding: 12px 0px;
   }
-  
+
   .modal__person__img {
     height: 36px;
   }
-  
+
   .modal__person__info {
     padding-left: 16px;
   }
-  
+
   .footer__modal button {
     margin-top: 16px;
     padding: 8px 14px;

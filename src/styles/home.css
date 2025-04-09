@@ -81,15 +81,43 @@
   opacity: 0.7;
 }
 
-.pastel-pink { background-color: #ffb6c1; }
-.pastel-blue { background-color: #aec6cf; }
-.pastel-yellow { background-color: #fdfd96; }
-.pastel-green { background-color: #77dd77; }
+.pastel-pink {
+  background-color: #ffb6c1;
+}
+.pastel-blue {
+  background-color: #aec6cf;
+}
+.pastel-yellow {
+  background-color: #fdfd96;
+}
+.pastel-green {
+  background-color: #77dd77;
+}
 
-.bubble-1 { top: 70px; left: 10%; width: 32px; height: 32px; }
-.bubble-2 { bottom: 90px; left: 20%; width: 24px; height: 24px; }
-.bubble-3 { top: 140px; right: 15%; width: 40px; height: 40px; }
-.bubble-4 { bottom: 60px; right: 25%; width: 20px; height: 20px; }
+.bubble-1 {
+  top: 70px;
+  left: 10%;
+  width: 32px;
+  height: 32px;
+}
+.bubble-2 {
+  bottom: 90px;
+  left: 20%;
+  width: 24px;
+  height: 24px;
+}
+.bubble-3 {
+  top: 140px;
+  right: 15%;
+  width: 40px;
+  height: 40px;
+}
+.bubble-4 {
+  bottom: 60px;
+  right: 25%;
+  width: 20px;
+  height: 20px;
+}
 
 .home__middle {
   width: 100%;
@@ -171,27 +199,47 @@
   color: var(--txt-info-reverse-color);
 }
 
-.gray { 
+.gray {
   background-color: var(--bubble-color);
 }
 
-.bubble-5 { top: 70px; left: 15%; width: 24px; height: 24px; }
-.bubble-6 { bottom: 30px; left: 30%; width: 16px; height: 16px; }
-.bubble-7 { top: 50px; right: 25%; width: 28px; height: 28px; }
-.bubble-8 { bottom: 60px; right: 15%; width: 20px; height: 20px; }
+.bubble-5 {
+  top: 70px;
+  left: 15%;
+  width: 24px;
+  height: 24px;
+}
+.bubble-6 {
+  bottom: 30px;
+  left: 25%;
+  width: 16px;
+  height: 16px;
+}
+.bubble-7 {
+  top: 50px;
+  right: 22%;
+  width: 28px;
+  height: 28px;
+}
+.bubble-8 {
+  bottom: 60px;
+  right: 15%;
+  width: 20px;
+  height: 20px;
+}
 
 /* 태블릿 반응형 */
 @media (max-width: 768px) {
   .home__top {
     padding: 70px 28px;
   }
-  
+
   .home__top__title {
     font-size: 40px;
     position: relative;
     z-index: 2;
   }
-  
+
   .home__top__subtitle {
     font-size: 18px;
     margin-top: 20px;
@@ -199,54 +247,74 @@
     position: relative;
     z-index: 2;
   }
-  
+
   .home__top__list {
     position: relative;
     z-index: 2;
     gap: 12px;
   }
-  
+
   .home__top__write {
     font-size: 14px;
     margin-top: 30px;
     padding: 12px 16px;
   }
-  
+
   .home__top__see {
     font-size: 14px;
     margin-top: 30px;
     padding: 12px 16px;
   }
-  
+
   .bubble {
     z-index: 1;
   }
-  
-  .bubble-1 { top: 50px; left: 5%; width: 32px; height: 32px; }
-  .bubble-2 { bottom: 70px; left: 15%; width: 24px; height: 24px; }
-  .bubble-3 { top: 120px; right: 10%; width: 40px; height: 40px; }
-  .bubble-4 { bottom: 40px; right: 20%; width: 20px; height: 20px; }
-  
+
+  .bubble-1 {
+    top: 50px;
+    left: 10%;
+    width: 32px;
+    height: 32px;
+  }
+  .bubble-2 {
+    bottom: 70px;
+    left: 20%;
+    width: 24px;
+    height: 24px;
+  }
+  .bubble-3 {
+    top: 120px;
+    right: 10%;
+    width: 40px;
+    height: 40px;
+  }
+  .bubble-4 {
+    bottom: 40px;
+    right: 20%;
+    width: 20px;
+    height: 20px;
+  }
+
   .home__middle {
     padding: 60px 28px;
   }
-  
+
   .home__middle__title {
     font-size: 24px;
     margin-bottom: 30px;
   }
-  
+
   .home__middle__list {
     flex-direction: column;
     gap: 30px;
   }
-  
+
   .home__middle__info {
     padding: 24px;
     min-height: 180px;
     width: 90%;
   }
-  
+
   .home__middle__info__img {
     width: 30px;
     margin-bottom: 4px;
@@ -255,22 +323,22 @@
   .home__middle__info__title {
     font-size: 20px;
   }
-  
+
   .home__middle__info__subtitle {
     font-size: 16px;
   }
-  
+
   .home__bottom {
     padding: 60px 24px;
     gap: 16px;
   }
-  
+
   .home__bottom__title {
     font-size: 26px;
     text-align: center;
     z-index: 2;
   }
-  
+
   .home__bottom__subtitle {
     max-width: 330px;
     font-size: 16px;
@@ -279,22 +347,42 @@
     z-index: 2;
   }
 
-  .bubble-5 { top: 60px; left: 10%; width: 24px; height: 24px; }
-  .bubble-6 { bottom: 20px; left: 25%; width: 16px; height: 16px; }
-  .bubble-7 { top: 40px; right: 20%; width: 28px; height: 28px; }
-  .bubble-8 { bottom: 50px; right: 10%; width: 20px; height: 20px; }
+  .bubble-5 {
+    top: 60px;
+    left: 10%;
+    width: 24px;
+    height: 24px;
+  }
+  .bubble-6 {
+    bottom: 20px;
+    left: 20%;
+    width: 16px;
+    height: 16px;
+  }
+  .bubble-7 {
+    top: 50px;
+    right: 15%;
+    width: 28px;
+    height: 28px;
+  }
+  .bubble-8 {
+    bottom: 40px;
+    right: 10%;
+    width: 20px;
+    height: 20px;
+  }
 }
 
 /* 핸드폰 반응형 */
-@media (max-width: 480px) {  
+@media (max-width: 480px) {
   .home__top {
     padding: 52px 24px;
   }
-  
+
   .home__top__title {
     font-size: 32px;
   }
-  
+
   .home__top__subtitle {
     font-size: 16px;
     margin-top: 16px;
@@ -304,42 +392,62 @@
   .home__top__list {
     gap: 10px;
   }
-  
+
   .home__top__write {
     font-size: 12px;
     margin-top: 20px;
     padding: 10px 12px;
   }
-  
+
   .home__top__see {
     font-size: 12px;
     margin-top: 20px;
     padding: 10px 12px;
   }
-  
-  .bubble-1 { top: 40px; left: 5%; width: 28px; height: 28px; }
-  .bubble-2 { bottom: 60px; left: 15%; width: 20px; height: 20px; }
-  .bubble-3 { top: 110px; right: 10%; width: 36px; height: 36px; }
-  .bubble-4 { bottom: 30px; right: 20%; width: 16px; height: 16px; }
-  
+
+  .bubble-1 {
+    top: 40px;
+    left: 5%;
+    width: 28px;
+    height: 28px;
+  }
+  .bubble-2 {
+    bottom: 60px;
+    left: 15%;
+    width: 20px;
+    height: 20px;
+  }
+  .bubble-3 {
+    top: 110px;
+    right: 10%;
+    width: 36px;
+    height: 36px;
+  }
+  .bubble-4 {
+    bottom: 30px;
+    right: 20%;
+    width: 16px;
+    height: 16px;
+  }
+
   .home__middle {
     padding: 40px 24px;
   }
-  
+
   .home__middle__title {
     font-size: 22px;
     margin-bottom: 24px;
   }
-  
+
   .home__middle__list {
     gap: 16px;
   }
-  
+
   .home__middle__info {
     padding: 20px;
     width: 82%;
   }
-  
+
   .home__middle__info__img {
     width: 26px;
     margin-bottom: 2px;
@@ -348,22 +456,42 @@
   .home__middle__info__title {
     font-size: 18px;
   }
-  
+
   .home__bottom {
     padding: 60px 24px;
     gap: 16px;
   }
-  
+
   .home__bottom__title {
     font-size: 24px;
   }
-  
+
   .home__bottom__subtitle {
     max-width: 280px;
   }
 
-  .bubble-5 { top: 60px; left: 8%; width: 20px; height: 20px; }
-  .bubble-6 { bottom: 30px; left: 20%; width: 12px; height: 12px; }
-  .bubble-7 { top: 36px; right: 18%; width: 24px; height: 24px; }
-  .bubble-8 { bottom: 40px; right: 8%; width: 16px; height: 16px; }
+  .bubble-5 {
+    top: 60px;
+    left: 8%;
+    width: 20px;
+    height: 20px;
+  }
+  .bubble-6 {
+    bottom: 30px;
+    left: 20%;
+    width: 12px;
+    height: 12px;
+  }
+  .bubble-7 {
+    top: 36px;
+    right: 18%;
+    width: 24px;
+    height: 24px;
+  }
+  .bubble-8 {
+    bottom: 40px;
+    right: 8%;
+    width: 16px;
+    height: 16px;
+  }
 }

@@ -39,7 +39,9 @@
 }
 
 /* 캘린더 달 내비게이션 */
-.calendar .react-calendar__navigation__arrow, .calendar .react-calendar__navigation__label, .calendar .react-calendar__year-view__months__month {
+.calendar .react-calendar__navigation__arrow,
+.calendar .react-calendar__navigation__label,
+.calendar .react-calendar__year-view__months__month {
   color: var(--txt-color);
 }
 
@@ -77,7 +79,9 @@
 }
 
 /* 캘린더 선택된 날짜 */
-.calendar .react-calendar__tile--active, .calendar .react-calendar__tile:enabled:focus, .calendar .react-calendar__tile:enabled:hover {
+.calendar .react-calendar__tile--active,
+.calendar .react-calendar__tile:enabled:focus,
+.calendar .react-calendar__tile:enabled:hover {
   background-color: var(--bg-reverse-color);
   color: var(--txt-reverse-color);
   border-radius: 20px;
@@ -108,7 +112,7 @@
     margin-top: 28px;
     width: 90%;
   }
-  
+
   .calendar__title {
     font-size: 22px;
   }
@@ -117,11 +121,11 @@
     flex-direction: column;
     margin: 16px 0px 0px;
   }
-  
+
   .calendar .react-calendar {
     max-width: 100%;
   }
-  
+
   .calendar__right {
     margin-top: 16px;
     min-height: 200px;
@@ -136,13 +140,15 @@
     margin-top: 24px;
     width: 95%;
   }
-  
+
   .calendar__right {
     margin-top: 12px;
     min-height: 150px;
   }
 
-  .calendar .react-calendar__navigation__arrow, .calendar .react-calendar__navigation__label, .calendar .react-calendar__year-view__months__month {
+  .calendar .react-calendar__navigation__arrow,
+  .calendar .react-calendar__navigation__label,
+  .calendar .react-calendar__year-view__months__month {
     font-size: 12px;
   }
 
