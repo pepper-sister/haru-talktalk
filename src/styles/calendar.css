@@ -138,12 +138,6 @@
     font-weight: 600;
 }
 
-/* .calendar__diary__mood {
-    text-align: right;
-    font-size: 20px;
-    font-weight: 400;
-} */
-
 .calendar__diary__content {
     height: 155px;
     overflow-y: scroll;
