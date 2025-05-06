@@ -1,152 +1,155 @@
 header {
-  width: 100%;
-  padding: 12px 64px;
-  border-bottom: 1px solid rgb(228, 228, 231);
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  background-color: var(--bg-color);
+    width: 100%;
+    padding: 12px 64px;
+    border-bottom: 1px solid rgb(228, 228, 231);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .header__left {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
 
 .header__left__logo {
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgb(228, 228, 231);
-  background-color: var(--bg-reverse-color);
-  border-radius: 50%;
-  padding: 3px;
-  cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgb(228, 228, 231);
+    background-color: var(--bg-reverse-color);
+    border-radius: 50%;
+    padding: 3px;
+    cursor: pointer;
 }
 
 .header__left__name {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--txt-color);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--txt-color);
 }
 
 .header__right {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
 }
 
 .header__right__mode {
-  width: 20px;
-  height: 20px;
-  cursor: pointer;
-  border: 1px solid rgb(228, 228, 231);
-  color: var(--txt-color);
-  border-radius: 50%;
-  padding: 5px;
-  transition:
-    opacity 0.3s ease,
-    transform 0.6s ease;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border: 1px solid rgb(228, 228, 231);
+    color: var(--txt-color);
+    border-radius: 50%;
+    padding: 5px;
+    transition:
+        opacity 0.3s ease,
+        transform 0.6s ease;
 }
 
 .header__right__mode:hover {
-  background-color: var(--hover-color);
+    background-color: var(--hover-color);
 }
 
 .visible {
-  transform: rotate(360deg) scale(1);
+    transform: rotate(360deg) scale(1);
 }
 
 .header__right__signin,
 .header__right__signup,
 .header__right__logout {
-  height: 36px;
-  padding: 0 12px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 24px;
-  cursor: pointer;
-  border: 1px solid rgb(228, 228, 231);
+    height: 36px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 24px;
+    cursor: pointer;
+    border: 1px solid rgb(228, 228, 231);
 }
 
 .header__right__signin {
-  background-color: var(--bg-color);
-  color: var(--txt-color);
+    background-color: var(--bg-color);
+    color: var(--txt-color);
 }
 
 .header__right__signin:hover {
-  background-color: var(--hover-color);
+    background-color: var(--hover-color);
 }
 
 .header__right__signup,
 .header__right__logout {
-  background-color: var(--bg-reverse-color);
-  color: var(--txt-reverse-color);
+    background-color: var(--bg-reverse-color);
+    color: var(--txt-reverse-color);
 }
 
 .header__right__signup:hover,
 .header__right__logout:hover {
-  background-color: var(--hover-reverse-color);
+    background-color: var(--hover-reverse-color);
 }
 
 /* 태블릿 반응형 */
 @media (max-width: 768px) {
-  header {
-    padding: 12px 36px;
-  }
+    header {
+        padding: 12px 36px;
+    }
 
-  .header__left {
-    gap: 8px;
-  }
+    .header__left {
+        gap: 8px;
+    }
 
-  .header__left__logo {
-    width: 36px;
-    height: 36px;
-  }
+    .header__left__logo {
+        width: 36px;
+        height: 36px;
+    }
 
-  .header__right {
-    gap: 12px;
-  }
+    .header__right {
+        gap: 12px;
+    }
 }
 
 /* 핸드폰 반응형 */
 @media (max-width: 480px) {
-  header {
-    padding: 12px 16px;
-  }
+    header {
+        padding: 12px 16px;
+    }
 
-  .header__left {
-    gap: 5px;
-  }
+    .header__left {
+        gap: 5px;
+    }
 
-  .header__left__logo {
-    width: 32px;
-    height: 32px;
-  }
+    .header__left__logo {
+        width: 32px;
+        height: 32px;
+    }
 
-  .header__left__name {
-    font-size: 18px;
-  }
+    .header__left__name {
+        font-size: 18px;
+    }
 
-  .header__right {
-    gap: 6px;
-  }
+    .header__right {
+        gap: 6px;
+    }
 
-  .header__right__mode {
-    width: 18px;
-    height: 18px;
-  }
+    .header__right__mode {
+        width: 18px;
+        height: 18px;
+    }
 
-  .header__right__signin,
-  .header__right__signup,
-  .header__right__logout {
-    height: 30px;
-    padding: 0 8px;
-    font-size: 12px;
-  }
+    .header__right__signin,
+    .header__right__signup,
+    .header__right__logout {
+        height: 30px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
 }

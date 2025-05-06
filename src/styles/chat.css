@@ -1,78 +1,78 @@
 .chat {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 32px;
-  background-color: var(--bg-color);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px;
+    background-color: var(--bg-color);
 }
 
 .chat__title {
-  font-size: 24px;
-  font-weight: 800;
-  margin-bottom: 20px;
-  color: var(--txt-color);
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: var(--txt-color);
 }
 
 .chat__tap {
-  width: 500px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  background-color: var(--tap-color);
-  border-radius: 20px;
-  padding: 4px;
+    width: 500px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--tap-color);
+    border-radius: 20px;
+    padding: 4px;
 }
 
 .chat__tap__btn {
-  width: 100%;
-  border: none;
-  border-radius: 20px;
-  background-color: var(--tap-color);
-  color: var(--tap-txt-color);
-  cursor: pointer;
-  padding: 8px 12px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: all 0.2s;
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--tap-color);
+    color: var(--tap-txt-color);
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
 }
 
 .chat__tap__btn.active {
-  background-color: var(--tap-select-color);
-  color: var(--tap-select-txt-color);
+    background-color: var(--tap-select-color);
+    color: var(--tap-select-txt-color);
 }
 
 .chat__content {
-  width: 100%;
-  height: 100%;
+    width: 100%;
+    height: 100%;
 }
 
 /* 태블릿 반응형 */
 @media (max-width: 768px) {
-  .chat__tap {
-    width: 400px;
-  }
+    .chat__tap {
+        width: 400px;
+    }
 
-  .chat__content {
-    display: flex;
-    justify-content: center;
-  }
+    .chat__content {
+        display: flex;
+        justify-content: center;
+    }
 }
 
 /* 핸드폰 반응형 */
 @media (max-width: 480px) {
-  .chat {
-    padding: 20px;
-  }
+    .chat {
+        padding: 20px;
+    }
 
-  .chat__tap {
-    width: 100%;
-  }
+    .chat__tap {
+        width: 100%;
+    }
 
-  .chat__tap__btn {
-    padding: 8px 8px;
-  }
+    .chat__tap__btn {
+        padding: 8px 8px;
+    }
 }

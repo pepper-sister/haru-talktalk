@@ -1,122 +1,122 @@
 .signup {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 90px 0 100px;
-  background-color: var(--bg-color);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 90px 0 100px;
+    background-color: var(--bg-color);
 }
 
 .signup__top {
-  font-size: 36px;
-  font-weight: 700;
-  color: var(--txt-color);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--txt-color);
 }
 
 .signup__middle {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 60px;
-  gap: 12px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px;
+    gap: 12px;
 }
 
 .signup__input {
-  width: 400px;
-  font-size: 16px;
-  padding: 10px 12px;
-  border-radius: 24px;
-  border: 1px solid rgb(228, 228, 231);
-  background-color: var(--bg-color);
-  color: var(--txt-color);
+    width: 400px;
+    font-size: 16px;
+    padding: 10px 12px;
+    border-radius: 24px;
+    border: 1px solid rgb(228, 228, 231);
+    background-color: var(--bg-color);
+    color: var(--txt-color);
 }
 
 .signup__input:focus {
-  border: 1px solid var(--txt-color);
-  outline: none;
+    border: 1px solid var(--txt-color);
+    outline: none;
 }
 
 .signup__input::placeholder {
-  color: var(--txt-info-color);
+    color: var(--txt-info-color);
 }
 
 .error {
-  margin-top: -10px;
-  color: rgb(231, 56, 56);
+    margin-top: -10px;
+    color: rgb(231, 56, 56);
 }
 
 .signup__btn {
-  width: 400px;
-  font-size: 16px;
-  font-weight: 700;
-  padding: 10px;
-  border-radius: 24px;
-  border: 1px solid rgb(228, 228, 231);
-  margin-top: 50px;
-  background-color: var(--bg-reverse-color);
-  color: var(--txt-reverse-color);
-  cursor: pointer;
+    width: 400px;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 24px;
+    border: 1px solid rgb(228, 228, 231);
+    margin-top: 50px;
+    background-color: var(--bg-reverse-color);
+    color: var(--txt-reverse-color);
+    cursor: pointer;
 }
 
 .signup__bottom {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin-top: 10px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
 }
 
 .signup__bottom__info {
-  font-size: 16px;
-  color: var(--txt-info-color);
+    font-size: 16px;
+    color: var(--txt-info-color);
 }
 
 .signup__bottom__btn {
-  font-size: 16px;
-  padding: 4px 8px;
-  border-radius: 24px;
-  border: 1px solid rgb(228, 228, 231);
-  background-color: var(--bg-color);
-  color: var(--txt-color);
-  cursor: pointer;
+    font-size: 16px;
+    padding: 4px 8px;
+    border-radius: 24px;
+    border: 1px solid rgb(228, 228, 231);
+    background-color: var(--bg-color);
+    color: var(--txt-color);
+    cursor: pointer;
 }
 
 /* 태블릿 반응형 */
 @media (max-width: 768px) {
-  .signup {
-    padding: 80px 0 90px;
-  }
+    .signup {
+        padding: 80px 0 90px;
+    }
 
-  .signup__top {
-    font-size: 32px;
-  }
+    .signup__top {
+        font-size: 32px;
+    }
 }
 
 /* 핸드폰 반응형 */
 @media (max-width: 480px) {
-  .signup {
-    padding: 60px 0 80px;
-  }
+    .signup {
+        padding: 60px 0 80px;
+    }
 
-  .signup__top {
-    font-size: 28px;
-  }
+    .signup__top {
+        font-size: 28px;
+    }
 
-  .signup__middle {
-    padding: 50px;
-  }
+    .signup__middle {
+        padding: 50px;
+    }
 
-  .signup__input {
-    width: 250px;
-  }
+    .signup__input {
+        width: 250px;
+    }
 
-  .signup__btn {
-    width: 250px;
-    margin-top: 40px;
-  }
+    .signup__btn {
+        width: 250px;
+        margin-top: 40px;
+    }
 }
