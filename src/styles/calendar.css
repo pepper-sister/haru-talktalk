@@ -1,4 +1,6 @@
 .calendar {
+    width: 100%;
+    max-width: 1600px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -21,6 +23,7 @@
 }
 
 .calendar__content {
+    width: 100%;
     min-height: 350px;
     display: flex;
     flex-direction: row;
@@ -31,7 +34,13 @@
     margin: 30px 10px 10px;
 }
 
-.calendar .react-calendar {
+.calendar__left {
+    flex-shrink: 0;
+    width: auto;
+    max-width: 350px;
+}
+
+.react-calendar {
     width: 100%;
     max-width: 350px;
     border: none;
@@ -41,90 +50,115 @@
 }
 
 /* 캘린더 달 내비게이션 */
-.calendar .react-calendar__navigation__arrow,
-.calendar .react-calendar__navigation__label,
-.calendar .react-calendar__year-view__months__month {
+.react-calendar__navigation__arrow,
+.react-calendar__navigation__label,
+.react-calendar__year-view__months__month {
     color: var(--txt-color);
 }
 
 /* 캘린더 요일 */
-.calendar .react-calendar__month-view__weekdays__weekday {
+.react-calendar__month-view__weekdays__weekday {
     font-size: 12px;
     color: var(--txt-color);
 }
 
 /* 캘린더 요일 밑줄 없애기 */
-.calendar .react-calendar__month-view__weekdays__weekday abbr[title] {
+.react-calendar__month-view__weekdays__weekday abbr[title] {
     text-decoration: none;
 }
 
 /* 캘린더 날짜 */
-.calendar .react-calendar__tile {
-    padding: 10px;
-    font-size: 16px;
-    text-align: center;
+.react-calendar__tile {
+    padding: 10px !important;
+    font-size: 16px !important;
+    text-align: center !important;
 }
 
 /* 캘린더 평일 날짜 */
-.calendar .react-calendar__month-view__days__day {
-    color: var(--txt-color);
+.react-calendar__month-view__days__day {
+    color: var(--txt-color) !important;
 }
 
 /* 캘린더 주말 날짜 */
-.calendar .react-calendar__month-view__days__day--weekend {
-    color: #d10000;
+.react-calendar__month-view__days__day--weekend {
+    color: #d10000 !important;
 }
 
 /* 캘린더 전달, 다음달 날짜 */
-.calendar .react-calendar__month-view__days__day--neighboringMonth {
-    color: #757575;
+.react-calendar__month-view__days__day--neighboringMonth {
+    color: #757575 !important;
 }
 
 /* 캘린더 선택된 날짜 */
-.calendar .react-calendar__tile--active,
-.calendar .react-calendar__tile:enabled:focus,
-.calendar .react-calendar__tile:enabled:hover {
+.react-calendar__tile--active,
+.react-calendar__tile:enabled:focus,
+.react-calendar__tile:enabled:hover {
     background-color: var(--bg-reverse-color) !important;
     color: var(--txt-reverse-color) !important;
-    border-radius: 20px;
 }
 
 /* 캘린더 오늘 날짜 */
-.calendar .react-calendar__tile--now {
+.react-calendar__tile--now {
     background: none;
-    color: rgb(255, 204, 0);
+    color: rgb(255, 204, 0) !important;
     font-weight: 800;
 }
 
+.react-calendar__tile {
+    border-radius: 20px;
+}
+
+/* 감정별 배경색 */
+.react-calendar__tile.emotion-기쁨 {
+    background-color: #f4c95d !important;
+}
+.react-calendar__tile.emotion-슬픔 {
+    background-color: #76b5c5 !important;
+}
+.react-calendar__tile.emotion-분노 {
+    background-color: #d65f5f !important;
+}
+.react-calendar__tile.emotion-불안 {
+    background-color: #6a8caf !important;
+}
+.react-calendar__tile.emotion-당황 {
+    background-color: #bca0dc !important;
+}
+.react-calendar__tile.emotion-상처 {
+    background-color: #e3a8b2 !important;
+}
+
 .calendar__right {
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    flex-grow: 1;
+    align-items: start;
     color: var(--txt-info-color);
     gap: 10px;
     padding: 10px;
 }
 
 .calendar__diary {
+    width: 100%;
     display: flex;
-    flex-direction: row;
+    /* flex-direction: column; */
     align-items: center;
 }
 
 .calendar__diary__img {
-    width: 280px;
-    height: 280px;
+    width: 20vw;
+    height: auto;
     border-radius: 10px;
 }
 
 .calendar__diary__info {
+    width: 100%;
     height: 300px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 10px 20px;
+    padding: 4px 20px 0px;
     color: var(--txt-color);
 }
 
@@ -139,7 +173,8 @@
 }
 
 .calendar__diary__content {
-    height: 155px;
+    max-width: 100%;
+    height: 100%;
     overflow-y: scroll;
     margin-top: 10px;
     font-size: 18px;
@@ -167,6 +202,27 @@
     background-color: var(--hover-reverse-color);
 }
 
+.calendar__msg {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 1080px) {
+    .calendar__diary {
+        flex-direction: column;
+    }
+
+    .calendar__right {
+        padding: 30px 10px;
+    }
+
+    .calendar__diary__title {
+        margin-top: 10px;
+    }
+}
+
 /* 태블릿 반응형 */
 @media (max-width: 768px) {
     .calendar {
@@ -189,9 +245,20 @@
     }
 
     .calendar__right {
+        width: 90%;
         margin-top: 16px;
         min-height: 200px;
         text-align: center;
+    }
+
+    .calendar__diary {
+        flex-direction: column;
+    }
+
+    .calendar__diary__img {
+        width: 60vw;
+        max-width: 300px;
+        height: auto;
     }
 
     .calendar__diary__date {
@@ -218,15 +285,6 @@
     .calendar__right {
         margin-top: 0px;
         min-height: 150px;
-    }
-
-    .calendar__diary {
-        flex-direction: column;
-    }
-
-    .calendar__diary__img {
-        width: 210px;
-        height: 210px;
     }
 
     .calendar__diary__info {
