@@ -44,8 +44,10 @@ const Signin = () => {
         formData.append('username', name);
         formData.append('password', pw);
 
+        const apiUrl = `${window.location.protocol}//3.39.129.12/api/user/login`;
+
         try {
-            const response = await fetch('https://3.39.129.12/api/user/login', {
+            const response = await fetch(apiUrl, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
