@@ -48,6 +48,8 @@
 .emotion__content {
     width: 90%;
     height: 100%;
+    display: flex;
+    justify-content: center;
 }
 
 /* 태블릿 반응형 */
