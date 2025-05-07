@@ -77,10 +77,10 @@ const Diary = () => {
                 };
                 setMessages((prev) => [...prev, summaryCompleteMsg]);
 
-                // 일기 요약이 완료된 후 diaries 배열에 추가
+                // 일기 요약이 완료된 후 배열에 추가
                 const todayDiary = {
-                    date: date, // 오늘 날짜
-                    messages: messages.filter((msg) => msg.sender === 'user'), // 유저가 입력한 메시지
+                    date: date,
+                    messages: messages.filter((msg) => msg.sender === 'user'),
                     mood: mood,
                 };
 
@@ -109,7 +109,8 @@ const Diary = () => {
     };
 
     const handleMessageClick = () => {
-        navigate('/emotion', { state: { date: date } }); // /calendar 경로로 이동하며, 오늘 날짜 전달
+        window.scrollTo(0, 0);
+        navigate('/emotion', { state: { date: date } }); // /calendar 경로로 이동
     };
 
     return (
@@ -120,7 +121,7 @@ const Diary = () => {
                         key={index}
                         className={`message ${msg.sender} ${msg.clickable ? 'clickable' : ''}`}
                         onClick={() => {
-                            msg.clickable && handleMessageClick(); // 클릭된 메시지에 대해 함수 호출
+                            msg.clickable && handleMessageClick();
                         }}
                     >
                         {msg.sender === 'bot' && (
@@ -150,40 +151,6 @@ const Diary = () => {
                     />
                 </div>
             </div>
-
-            {/*
-            {showModal && (
-                <div className="diary__modal">
-                    <img className="diary__modal__img" src={sea} alt="바다" />
-                    <div className="diary__modal__content">
-                        <div className="diary__modal__content__title">
-                            <div className="diary__modal__content__date">{date}</div>
-                            <div className="diary__modal__content__mood">{mood}</div>
-                            <div className="diary__modal__content__detail">
-                                오늘은 날씨가 정말 좋았다.
-                                <br />
-                                그래서 친구들과 함께 바다에 놀러 갔다.
-                                <br />
-                                시원한 바닷바람을 맞으며 앉아 있으니 기분이 너무 좋았다.
-                                <br />
-                                여기서 살고 싶다는 생각이 절로 들었다.
-                                <br />
-                                이런 날이 자주 있었으면 좋겠다! 🌊☀️😊
-                            </div>
-                        </div>
-                        <div className="diary__modal__content__btn">
-                            <button className="diary__modal__content__savebtn">저장하기</button>
-                            <button
-                                className="diary__modal__content__calbtn"
-                                onClick={() => navigate('/emotion')}
-                            >
-                                달력보기
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
-            */}
         </div>
     );
 };
