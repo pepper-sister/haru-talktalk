@@ -45,6 +45,14 @@ body {
     --tap-select-color: #18181b;
     --tap-txt-color: #71717a;
     --tap-select-txt-color: #fafafa;
+    --disable-bg-color: light-dark(
+        rgba(239, 239, 239, 0.3),
+        rgba(19, 1, 1, 0.3)
+    );
+    --disable-txt-color: light-dark(
+        rgba(16, 16, 16, 0.3),
+        rgba(255, 255, 255, 0.3)
+    );
 }
 
 /* 다크모드 */
@@ -71,4 +79,12 @@ body {
     --tap-select-color: #fafafa;
     --tap-txt-color: #a1a1aa;
     --tap-select-txt-color: #18181b;
+    --disable-bg-color: light-dark(
+        rgba(236, 236, 236, 0.409),
+        rgba(218, 218, 218, 0.3)
+    );
+    --disable-txt-color: light-dark(
+        rgba(197, 197, 197, 0.778),
+        rgba(24, 24, 24, 0.3)
+    );
 }
