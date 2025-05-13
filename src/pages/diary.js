@@ -46,51 +46,31 @@ const Diary = () => {
 
         const newDialogueCount = dialogueCount + 1;
 
-        if (newDialogueCount >= 4) {
-            updatedMessages = updatedMessages.filter(
-                (msg) =>
-                    msg.text !==
-                    "오늘 일기를 다 작성했어? '일기 작성 완료'를 입력해봐! ✨"
-            );
-            updatedMessages.push({
-                sender: 'bot',
-                text: "오늘 일기를 다 작성했어? '일기 작성 완료'를 입력해봐! ✨",
-            });
-        }
-
-        if (input.trim() === '일기 작성 완료') {
-            updatedMessages = updatedMessages.filter(
-                (msg) =>
-                    msg.text !==
-                    "오늘 일기를 다 작성했어? '일기 작성 완료'를 입력해봐! ✨"
-            );
-
-            setMessages(updatedMessages);
-            setIsSummarizing(true);
-
-            setTimeout(() => {
-                const summaryCompleteMsg = {
-                    sender: 'bot',
-                    text: '요약이 완료됐어! 📘 해당 메시지를 눌러서 오늘의 일기를 확인해봐! ➔',
-                    button: true,
-                    clickable: true,
-                };
-                setMessages((prev) => [...prev, summaryCompleteMsg]);
-
-                // 일기 요약이 완료된 후 배열에 추가
-                const todayDiary = {
-                    date: date,
-                    messages: messages.filter((msg) => msg.sender === 'user'),
-                    mood: mood,
-                };
-
-                setDiaries((prev) => [...prev, todayDiary]);
-                setSummaryDone(true);
-            }, 3000);
-        }
         setMessages(updatedMessages);
         setInput('');
         setDialogueCount(newDialogueCount);
+    };
+
+    const generateBotResponse = (message) => {
+        if (message.includes('일기 작성 완료')) {
+            return '일기 요약을 준비하고 있어! 잠시만 기다려 봐 📝';
+        }
+        return '계속 이야기해 줘! 더 기억에 남는 일이 있어? 😊';
+    };
+
+    const handleCompleteDiary = () => {
+        setIsSummarizing(true);
+
+        setTimeout(() => {
+            const summaryCompleteMsg = {
+                sender: 'bot',
+                text: '요약이 완료됐어! 📘 해당 메시지를 눌러서 오늘의 일기를 확인해봐! ➔',
+                button: true,
+                clickable: true,
+            };
+            setMessages((prev) => [...prev, summaryCompleteMsg]);
+            setIsSummarizing(false);
+        }, 3000);
     };
 
     const generateBotResponse = (message) => {
@@ -151,6 +131,12 @@ const Diary = () => {
                     />
                 </div>
             </div>
+
+            {dialogueCount >= 4 && (
+                <div className="diary__complete" onClick={handleCompleteDiary}>
+                    일기 작성 완료
+                </div>
+            )}
         </div>
     );
 };
