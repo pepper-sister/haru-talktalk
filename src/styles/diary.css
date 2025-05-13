@@ -108,6 +108,43 @@
     cursor: pointer;
 }
 
+.diary__complete {
+    display: flex;
+    flex-direction: row;
+    padding: 40px 0px 10px;
+    gap: 30px;
+}
+
+.complete__write {
+    width: 120px;
+    padding: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid rgb(228, 228, 231);
+    border-radius: 20px;
+    background-color: var(--bg-reverse-color);
+    color: var(--txt-reverse-color);
+    cursor: pointer;
+}
+
+.complete__view {
+    width: 120px;
+    padding: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid rgb(228, 228, 231);
+    border-radius: 20px;
+    background-color: var(--bg-reverse-color);
+    color: var(--txt-reverse-color);
+    cursor: pointer;
+}
+
+.complete__write:disabled,
+.complete__view:disabled {
+    background-color: var(--disable-bg-color);
+    color: var(--disable-txt-color);
+}
+
 /* 태블릿 반응형 */
 @media (max-width: 768px) {
     .diary__top {
