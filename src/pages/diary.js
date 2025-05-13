@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/diary.css';
 
@@ -10,12 +10,15 @@ const Diary = () => {
     const [messages, setMessages] = useState([]);
     const [input, setInput] = useState('');
     const [dialogueCount, setDialogueCount] = useState(0);
-    const [isSummarizing, setIsSummarizing] = useState(false);
     const [summaryDone, setSummaryDone] = useState(false);
+    const [diaryComplete, setDiaryComplete] = useState(false);
 
     const [date, setDate] = useState('');
     const [mood] = useState('행복 😊');
     const [diaries, setDiaries] = useState([]);
+
+    const messageEndRef = useRef(null);
+    const completeRef = useRef(null);
 
     useEffect(() => {
         const today = new Date();
@@ -36,6 +39,14 @@ const Diary = () => {
         setMessages([welcomeMessage]);
     }, []);
 
+    useEffect(() => {
+        completeRef.current?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'end',
+            inline: 'nearest',
+        });
+    }, [messages, input]);
+
     const sendMessage = () => {
         if (!input.trim()) return;
 
@@ -43,34 +54,11 @@ const Diary = () => {
         const botResponse = { sender: 'bot', text: generateBotResponse(input) };
 
         let updatedMessages = [...messages, userMessage, botResponse];
-
         const newDialogueCount = dialogueCount + 1;
 
         setMessages(updatedMessages);
         setInput('');
         setDialogueCount(newDialogueCount);
-    };
-
-    const generateBotResponse = (message) => {
-        if (message.includes('일기 작성 완료')) {
-            return '일기 요약을 준비하고 있어! 잠시만 기다려 봐 📝';
-        }
-        return '계속 이야기해 줘! 더 기억에 남는 일이 있어? 😊';
-    };
-
-    const handleCompleteDiary = () => {
-        setIsSummarizing(true);
-
-        setTimeout(() => {
-            const summaryCompleteMsg = {
-                sender: 'bot',
-                text: '요약이 완료됐어! 📘 해당 메시지를 눌러서 오늘의 일기를 확인해봐! ➔',
-                button: true,
-                clickable: true,
-            };
-            setMessages((prev) => [...prev, summaryCompleteMsg]);
-            setIsSummarizing(false);
-        }, 3000);
     };
 
     const generateBotResponse = (message) => {
@@ -88,9 +76,26 @@ const Diary = () => {
         return '계속 이야기해 줘! 더 기억에 남는 일이 있어? 😊';
     };
 
-    const handleMessageClick = () => {
-        window.scrollTo(0, 0);
-        navigate('/emotion', { state: { date: date } }); // /calendar 경로로 이동
+    const handleDiaryCompletion = () => {
+        const todayDiary = {
+            date: date,
+            messages: messages.filter((msg) => msg.sender === 'user'),
+            mood: mood,
+        };
+
+        setDiaries((prev) => [...prev, todayDiary]);
+        setDiaryComplete(true);
+
+        setTimeout(() => {
+            setSummaryDone(true);
+            setMessages((prev) => [
+                ...prev,
+                {
+                    sender: 'bot',
+                    text: '일기 작성이 완료되었어! 일기를 확인해봐! 📘',
+                },
+            ]);
+        }, 3000);
     };
 
     return (
@@ -122,6 +127,12 @@ const Diary = () => {
                     placeholder="메시지를 입력하세요."
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
+                    onKeyPress={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            sendMessage();
+                        }
+                    }}
                 />
                 <div className="diary__bottom__send" onClick={sendMessage}>
                     <img
@@ -132,11 +143,24 @@ const Diary = () => {
                 </div>
             </div>
 
-            {dialogueCount >= 4 && (
-                <div className="diary__complete" onClick={handleCompleteDiary}>
+            <div className="diary__complete" ref={completeRef}>
+                <button
+                    className="complete__write"
+                    onClick={handleDiaryCompletion}
+                    disabled={dialogueCount < 4 || diaryComplete}
+                >
                     일기 작성 완료
-                </div>
-            )}
+                </button>
+                <button
+                    className="complete__view"
+                    onClick={() =>
+                        navigate('/emotion', { state: { date: date } })
+                    }
+                    disabled={!summaryDone}
+                >
+                    일기 보러가기
+                </button>
+            </div>
         </div>
     );
 };
