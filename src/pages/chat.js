@@ -55,7 +55,7 @@ const Chat = () => {
         setDialogueCount((prev) => prev + 1);
 
         try {
-            const apiUrl = `https://harutalktalk.duckdns.org/api/user/talk`;
+            const apiUrl = `${window.location.protocol}//harutalktalk.duckdns.org/api/chat/talk`;
             const response = await fetch(apiUrl, {
                 method: 'POST',
                 headers: {
