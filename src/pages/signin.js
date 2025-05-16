@@ -44,7 +44,7 @@ const Signin = () => {
         formData.append('username', name);
         formData.append('password', pw);
 
-        const apiUrl = `${window.location.protocol}//3.39.129.12/api/user/login`;
+        const apiUrl = `${window.location.protocol}//harutalktalk.duckdns.org/api/user/login`;
 
         try {
             const response = await fetch(apiUrl, {

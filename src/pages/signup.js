@@ -62,16 +62,14 @@ const Signup = () => {
 
         if (error) return;
 
+        const apiUrl = `${window.location.protocol}//harutalktalk.duckdns.org/api/user/create`;
         try {
-            const response = await axios.post(
-                'http://3.39.129.12/api/user/create',
-                {
-                    username: name.trim(),
-                    password1: pw1.trim(),
-                    password2: pw2.trim(),
-                    email: email.trim(),
-                }
-            );
+            const response = await axios.post(apiUrl, {
+                username: name.trim(),
+                password1: pw1.trim(),
+                password2: pw2.trim(),
+                email: email.trim(),
+            });
 
             if (response.status === 204) {
                 alert('회원가입이 완료되었습니다! 로그인 페이지로 이동합니다.');
