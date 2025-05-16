@@ -46,33 +46,43 @@ const Chat = () => {
         });
     }, [messages, input]);
 
-    const sendMessage = () => {
+    const sendMessage = async () => {
         if (!input.trim()) return;
 
         const userMessage = { sender: 'user', text: input };
-        const botResponse = { sender: 'bot', text: generateBotResponse(input) };
-
-        let updatedMessages = [...messages, userMessage, botResponse];
-        const newDialogueCount = dialogueCount + 1;
-
-        setMessages(updatedMessages);
+        setMessages((prevMessages) => [...prevMessages, userMessage]);
         setInput('');
-        setDialogueCount(newDialogueCount);
-    };
+        setDialogueCount((prev) => prev + 1);
 
-    const generateBotResponse = (message) => {
-        if (message.includes('날씨')) {
-            return '그랬구나! 날씨가 좋으면 기분도 좋지~ 그래서 오늘 무슨 일을 했어? ☀️';
-        } else if (message.includes('바다')) {
-            return '와~ 바다에 갔구나! 바닷바람이 기분 좋았겠다. 가장 즐거웠던 순간은 언제였어? 🌊';
-        } else if (message.includes('바람')) {
-            return '시원한 바람이 기분을 날아가게 했겠네! 어떤 생각이 들었어? 🌬️';
-        } else if (message.includes('살고싶다')) {
-            return '그만큼 마음에 들었나 보네! 거기서 살면 어떤 하루를 보내고 싶어? 🏖️';
-        } else if (message.includes('일기 작성 완료')) {
-            return '일기 요약을 준비하고 있어! 잠시만 기다려 봐 📝';
+        try {
+            const apiUrl = `${window.location.protocol}//harutalktalk.duckdns.org/api/user/talk`;
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: input }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data?.response) {
+                const botMessage = { sender: 'bot', text: data.response };
+                setMessages((prevMessages) => [...prevMessages, botMessage]);
+            } else {
+                const errorMessage = {
+                    sender: 'bot',
+                    text: '죄송해요, 답장을 받을 수 없었어요. 다시 시도해 주세요.',
+                };
+                setMessages((prevMessages) => [...prevMessages, errorMessage]);
+            }
+        } catch (error) {
+            const errorMessage = {
+                sender: 'bot',
+                text: '서버와의 연결 중 오류가 발생했어요. 나중에 다시 시도해 주세요.',
+            };
+            setMessages((prevMessages) => [...prevMessages, errorMessage]);
         }
-        return '계속 이야기해 줘! 더 기억에 남는 일이 있어? 😊';
     };
 
     const handleDiaryCompletion = () => {
@@ -110,10 +120,7 @@ const Chat = () => {
                         {messages.map((msg, index) => (
                             <div
                                 key={index}
-                                className={`message ${msg.sender} ${msg.clickable ? 'clickable' : ''}`}
-                                onClick={() => {
-                                    msg.clickable && handleMessageClick();
-                                }}
+                                className={`message ${msg.sender}`}
                             >
                                 {msg.sender === 'bot' && (
                                     <img
