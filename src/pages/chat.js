@@ -85,7 +85,7 @@ const Chat = () => {
         }
     };
 
-    const handleDiaryCompletion = () => {
+    const handleDiaryCompletion = async () => {
         const todayDiary = {
             date: date,
             messages: messages.filter((msg) => msg.sender === 'user'),
@@ -105,6 +105,45 @@ const Chat = () => {
                 },
             ]);
         }, 3000);
+
+        const conversation = [];
+        for (let i = 0; i < messages.length - 1; i++) {
+            if (
+                messages[i].sender === 'user' &&
+                messages[i + 1].sender === 'bot'
+            ) {
+                conversation.push({
+                    user: messages[i].text,
+                    bot: messages[i + 1].text,
+                });
+            }
+        }
+
+        const token = localStorage.getItem('token');
+
+        try {
+            const apiUrl = `https://harutalktalk.duckdns.org/api/chat/save`;
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    conversation: [{ additionalProp1: conversation }],
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error('저장 실패');
+            }
+        } catch (error) {
+            const errorMessage = {
+                sender: 'bot',
+                text: '대화를 저장하는 중 문제가 발생했어요. 다시 시도해 주세요.',
+            };
+            setMessages((prevMessages) => [...prevMessages, errorMessage]);
+        }
     };
 
     return (
