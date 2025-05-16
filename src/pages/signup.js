@@ -62,7 +62,7 @@ const Signup = () => {
 
         if (error) return;
 
-        const apiUrl = `${window.location.protocol}//harutalktalk.duckdns.org/api/user/create`;
+        const apiUrl = `https://harutalktalk.duckdns.org/api/user/create`;
         try {
             const response = await axios.post(apiUrl, {
                 username: name.trim(),
