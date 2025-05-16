@@ -19,16 +19,10 @@ const Chat = () => {
                 >
                     나의 하루 기록하기
                 </button>
-                {/* TODO: 해몽 기능 */}
-                {/* <button 
-          className={`chat__tap__btn ${activeTab === "dream" ? "active" : ""}`} 
-          onClick={() => setActiveTab("dream")}
-        >나의 꿈 이야기</button> */}
             </div>
 
             <div className="chat__content">
                 {activeTab === 'diary' && <DIARY />}
-                {/* {activeTab === "dream" && <Dream />} */}
             </div>
         </div>
     );
