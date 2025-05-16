@@ -7,7 +7,7 @@ import diary from '../assets/diary.png';
 import calendar from '../assets/calendar.png';
 
 const Home = () => {
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
     const navigate = useNavigate();
     const { isLoggedIn } = useAuth();
@@ -36,7 +36,7 @@ const Home = () => {
                 <div className="home__top__list">
                     <button
                         className="home__top__write"
-                        onClick={() => handleNavigation('/chat').scrollTo(0, 0)}
+                        onClick={() => handleNavigation('/chat')}
                     >
                         일기 쓰기 시작하기
                     </button>
