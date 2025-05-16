@@ -31,8 +31,8 @@
     width: 100%;
     border: none;
     border-radius: 20px;
-    background-color: var(--tap-color);
-    color: var(--tap-txt-color);
+    background-color: var(--tap-select-color);
+    color: var(--tap-select-txt-color);
     cursor: pointer;
     padding: 8px 12px;
     font-size: 14px;
@@ -40,14 +40,156 @@
     transition: all 0.2s;
 }
 
-.chat__tap__btn.active {
-    background-color: var(--tap-select-color);
-    color: var(--tap-select-txt-color);
-}
-
 .chat__content {
     width: 100%;
     height: 100%;
+}
+
+.diary {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.diary__middle {
+    width: 700px;
+    min-height: 400px;
+    margin-bottom: 10px;
+    margin-top: 30px;
+}
+
+.message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.message.user {
+    align-self: flex-end;
+    justify-content: flex-end;
+}
+
+.message.bot {
+    align-self: flex-start;
+    justify-content: flex-start;
+}
+
+.message span {
+    padding: 10px 15px;
+    border-radius: 10px;
+    max-width: 80%;
+    font-weight: 500;
+}
+
+.message.user span {
+    background-color: var(--bg-reverse-color);
+    color: var(--txt-reverse-color);
+}
+
+.message.bot span {
+    background-color: var(--tap-color);
+    color: var(--txt-color);
+}
+
+.diary__middle__logo {
+    width: 36px;
+    border: 1px solid rgb(228, 228, 231);
+    background-color: var(--bg-reverse-color);
+    border-radius: 50%;
+    padding: 3px;
+}
+
+.diary__bottom {
+    width: 700px;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.diary__bottom__input {
+    width: 100%;
+    min-height: 60px;
+    resize: none;
+    border: 1px solid hsl(240 5.9% 90%);
+    border-radius: 20px;
+    padding: 8px 12px;
+}
+
+.diary__bottom__input:focus {
+    outline: 2px solid #8b8b8d;
+    outline-offset: 2px;
+}
+
+.diary__bottom__send {
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    padding: 14px;
+    border: 1px solid hsl(240 5.9% 90%);
+    border-radius: 20px;
+    background-color: var(--tap-select-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.diary__bottom__send:hover {
+    background-color: var(--hover-reverse-color);
+}
+
+.diary__bottom__send__icon {
+    width: 100%;
+    height: 100%;
+    filter: var(--icon-reverse-color);
+}
+
+.message.clickable {
+    cursor: pointer;
+}
+
+.diary__complete {
+    display: flex;
+    flex-direction: row;
+    padding: 40px 0px 10px;
+    gap: 30px;
+}
+
+.complete__write {
+    width: 120px;
+    padding: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid rgb(228, 228, 231);
+    border-radius: 20px;
+    background-color: var(--bg-reverse-color);
+    color: var(--txt-reverse-color);
+    cursor: pointer;
+}
+
+.complete__view {
+    width: 120px;
+    padding: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid rgb(228, 228, 231);
+    border-radius: 20px;
+    background-color: var(--bg-reverse-color);
+    color: var(--txt-reverse-color);
+    cursor: pointer;
+}
+
+.complete__write:disabled,
+.complete__view:disabled {
+    background-color: var(--disable-bg-color);
+    color: var(--disable-txt-color);
 }
 
 /* 태블릿 반응형 */
@@ -59,6 +201,66 @@
     .chat__content {
         display: flex;
         justify-content: center;
+    }
+
+    .diary__top {
+        margin: 28px;
+    }
+
+    .diary__middle {
+        width: 400px;
+        min-height: 350px;
+        margin-top: 28px;
+    }
+
+    .message span {
+        max-width: 70%;
+    }
+
+    .diary__middle__logo {
+        width: 32px;
+    }
+
+    .diary__bottom {
+        width: 400px;
+    }
+
+    .diary__bottom__input {
+        min-height: 50px;
+    }
+
+    .diary__bottom__send {
+        width: 50px;
+        height: 50px;
+    }
+
+    .diary__modal {
+        max-width: 400px;
+        max-height: 100%;
+        gap: 4px;
+        flex-direction: column;
+    }
+
+    .diary__modal__img {
+        width: 400px;
+        height: 400px;
+        border-radius: 20px 20px 0px 0px;
+    }
+
+    .diary__modal__content {
+        padding: 16px;
+    }
+
+    .diary__modal__content__date {
+        font-size: 22px;
+    }
+
+    .diary__modal__content__mood {
+        font-size: 18px;
+    }
+
+    .diary__modal__content__detail {
+        font-size: 16px;
     }
 }
 
@@ -74,5 +276,63 @@
 
     .chat__tap__btn {
         padding: 8px 8px;
+    }
+
+    .diary__top {
+        margin: 20px 0px;
+    }
+
+    .diary__middle {
+        width: 100%;
+        min-height: 300px;
+        margin-top: 24px;
+    }
+
+    .message span {
+        padding: 8px 10px;
+        max-width: 80%;
+    }
+
+    .diary__middle__logo {
+        width: 28px;
+    }
+
+    .diary__bottom {
+        width: 100%;
+        gap: 6px;
+    }
+
+    .diary__bottom__input {
+        min-height: 40px;
+    }
+
+    .diary__bottom__send {
+        width: 42px;
+        height: 42px;
+    }
+
+    .diary__modal {
+        width: 100%;
+    }
+
+    .diary__modal__img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .diary__modal__content {
+        padding: 12px;
+    }
+
+    .diary__modal__content__date {
+        font-size: 20px;
+    }
+
+    .diary__modal__content__mood {
+        margin-top: 4px;
+    }
+
+    .diary__modal__content__detail {
+        margin-top: 12px;
     }
 }
