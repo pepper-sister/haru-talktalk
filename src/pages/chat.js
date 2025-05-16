@@ -5,8 +5,6 @@ import send from '../assets/send.svg';
 import '../styles/chat.css';
 
 const Chat = () => {
-    window.scrollTo({ top: 0 });
-
     const navigate = useNavigate();
 
     const [messages, setMessages] = useState([]);

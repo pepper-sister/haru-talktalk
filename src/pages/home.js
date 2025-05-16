@@ -36,7 +36,7 @@ const Home = () => {
                 <div className="home__top__list">
                     <button
                         className="home__top__write"
-                        onClick={() => handleNavigation('/chat')}
+                        onClick={() => handleNavigation('/chat').scrollTo(0, 0)}
                     >
                         일기 쓰기 시작하기
                     </button>
