@@ -8,13 +8,35 @@ import city from '../assets/city.png';
 
 const Calendar = () => {
     const [date, setDate] = useState(new Date());
+    const [diaryData, setDiaryData] = useState({});
 
-    const formattedDate = date.toLocaleDateString('ko-KR', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        weekday: 'long',
-    });
+    const formatKoreanDate = (date) =>
+        date.toLocaleDateString('ko-KR', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            weekday: 'long',
+        });
+
+    const formattedDate = formatKoreanDate(date);
+
+    useEffect(() => {
+        const storedData = JSON.parse(
+            localStorage.getItem('diaryData') || '[]'
+        );
+
+        const mappedData = {};
+        storedData.forEach((entry) => {
+            const dateKey = formatKoreanDate(new Date(entry.date));
+            mappedData[dateKey] = {
+                emotions: { [entry.emotion]: 100 },
+                content: entry.summary,
+                image: entry.imageurl,
+            };
+        });
+
+        setDiaryData(mappedData);
+    }, []);
 
     // 감정 색 매핑
     const emotionColors = {
@@ -105,42 +127,6 @@ const Calendar = () => {
                 </div>
             </div>
         );
-    };
-
-    // 임시 일기
-    const diaryData = {
-        '2025년 5월 6일 화요일': {
-            emotions: {
-                기쁨: 90,
-                슬픔: 10,
-            },
-            content: `오늘은 날씨가 정말 좋았다.
-            그래서 친구들과 함께 바다에 놀러 갔다.
-            시원한 바닷바람을 맞으며 앉아 있으니 기분이 너무 좋았다.
-            여기서 살고 싶다는 생각이 절로 들었다.
-            이런 날이 자주 있었으면 좋겠다! 🌊☀️😊`,
-            image: sea,
-        },
-        '2025년 5월 7일 수요일': {
-            emotions: {
-                슬픔: 50,
-                불안: 25,
-                기쁨: 15,
-                상처: 10,
-            },
-            content: `오늘은 뒷산에 올라가서 도시를 내려다봤다.
-            하늘은 노을에 물들어 분홍빛과 주황빛이 어우러졌고, 멀리 빌딩 숲 사이로 시그니엘이 눈에 띄었다.
-            참, 저 건물은 어디서 봐도 유난히 높고 번쩍인다.
-            나는 아마 평생 저런 곳에선 살지 못하겠지. 아니, 그럴 일은 없을 거야.
-
-            그런 생각이 들자 갑자기 마음이 쿵 내려앉는 기분이었다.
-            그래도... 그 순간만큼은 참 예뻤다.
-            도시는 시끄럽고 숨막히지만, 멀리서 보면 조용하고 반짝인다.
-            나도 저 반짝임 속에서 언젠가는 작은 빛 하나쯤은 낼 수 있을까.
-
-            일단은... 내일도 열심히 살아보자.`,
-            image: city,
-        },
     };
 
     // 가장 높은 감정 색
