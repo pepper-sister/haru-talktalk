@@ -12,23 +12,9 @@ const Chat = () => {
     const [dialogueCount, setDialogueCount] = useState(0);
     const [summaryDone, setSummaryDone] = useState(false);
     const [diaryComplete, setDiaryComplete] = useState(false);
-
-    const [date, setDate] = useState('');
-    const [mood] = useState('행복 😊');
-    const [, setDiaries] = useState([]);
+    const [date] = useState(new Date());
 
     const completeRef = useRef(null);
-
-    useEffect(() => {
-        const today = new Date();
-        const formattedDate = today.toLocaleDateString('ko-KR', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-            weekday: 'long',
-        });
-        setDate(formattedDate);
-    }, []);
 
     useEffect(() => {
         const welcomeMessage = {
@@ -46,6 +32,15 @@ const Chat = () => {
         });
     }, [messages, input]);
 
+    const saveDiaryToLocalStorage = (diaryData) => {
+        const existingDiaries =
+            JSON.parse(localStorage.getItem('diaryData')) || {};
+        existingDiaries.date = diaryData;
+        localStorage.setItem('diaryData', JSON.stringify(existingDiaries));
+    };
+
+    const conversation = useRef([]);
+
     const sendMessage = async () => {
         if (!input.trim()) return;
 
@@ -53,6 +48,11 @@ const Chat = () => {
         setMessages((prevMessages) => [...prevMessages, userMessage]);
         setInput('');
         setDialogueCount((prev) => prev + 1);
+
+        conversation.current.push({
+            speaker: 'user',
+            message: input,
+        });
 
         try {
             const apiUrl = `https://harutalktalk.duckdns.org/api/chat/talk`;
@@ -69,6 +69,11 @@ const Chat = () => {
             if (response.ok && data?.response) {
                 const botMessage = { sender: 'bot', text: data.response };
                 setMessages((prevMessages) => [...prevMessages, botMessage]);
+
+                conversation.current.push({
+                    speaker: 'ai',
+                    message: data.response,
+                });
             } else {
                 const errorMessage = {
                     sender: 'bot',
@@ -86,39 +91,7 @@ const Chat = () => {
     };
 
     const handleDiaryCompletion = async () => {
-        const todayDiary = {
-            date: date,
-            messages: messages.filter((msg) => msg.sender === 'user'),
-            mood: mood,
-        };
-
-        setDiaries((prev) => [...prev, todayDiary]);
-        setDiaryComplete(true);
-
-        setTimeout(() => {
-            setSummaryDone(true);
-            setMessages((prev) => [
-                ...prev,
-                {
-                    sender: 'bot',
-                    text: '일기 작성이 완료되었어! 일기를 확인해봐! 📘',
-                },
-            ]);
-        }, 3000);
-
-        const conversation = [];
-        for (let i = 0; i < messages.length - 1; i++) {
-            if (
-                messages[i].sender === 'user' &&
-                messages[i + 1].sender === 'bot'
-            ) {
-                conversation.push({
-                    user: messages[i].text,
-                    bot: messages[i + 1].text,
-                });
-            }
-        }
-
+        console.log(conversation);
         const token = localStorage.getItem('token');
 
         try {
@@ -130,12 +103,31 @@ const Chat = () => {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    conversation: [{ additionalProp1: conversation }],
+                    conversation: conversation.current,
                 }),
             });
 
-            if (!response.ok) {
-                throw new Error('저장 실패');
+            const data = await response.json();
+
+            if (response.ok) {
+                const todayDiary = {
+                    date: data.date,
+                    summary: data.summary,
+                    emotion: data.emotion,
+                    imageurl: data.imageurl,
+                };
+
+                saveDiaryToLocalStorage(todayDiary);
+
+                setDiaryComplete(true);
+                setSummaryDone(true);
+                setMessages((prev) => [
+                    ...prev,
+                    {
+                        sender: 'bot',
+                        text: '일기 작성이 완료되었어! 일기를 확인해봐! 📘',
+                    },
+                ]);
             }
         } catch (error) {
             const errorMessage = {
