@@ -62,6 +62,8 @@ const Chat = () => {
         setDialogueCount(newDialogueCount);
     };
 
+    // TODO: 백엔드 연결로 챗봇 기능 추가
+
     const generateBotResponse = (message) => {
         if (message.includes('날씨')) {
             return '그랬구나! 날씨가 좋으면 기분도 좋지~ 그래서 오늘 무슨 일을 했어? ☀️';
