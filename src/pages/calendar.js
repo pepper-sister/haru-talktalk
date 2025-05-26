@@ -1,13 +1,15 @@
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import CalendarComponent from 'react-calendar';
 import html2canvas from 'html2canvas';
 import 'react-calendar/dist/Calendar.css';
 import '../styles/calendar.css';
-import sea from '../assets/sea.png';
-import city from '../assets/city.png';
 
 const Calendar = () => {
     const [date, setDate] = useState(new Date());
+    const [selectedDiary, setSelectedDiary] = useState(null);
+    const [diaryData, setDiaryData] = useState([]);
+    const [resolvedImageUrl, setResolvedImageUrl] = useState('');
+    const [isImageLoading, setIsImageLoading] = useState(false);
 
     const formattedDate = date.toLocaleDateString('ko-KR', {
         year: 'numeric',
@@ -24,12 +26,51 @@ const Calendar = () => {
         당황: '#bca0dc',
         슬픔: '#76b5c5',
         상처: '#e3a8b2',
+        기타: '#cccccc',
+    };
+
+    const emotionLabels = ['분노', '기쁨', '불안', '당황', '슬픔', '상처'];
+
+    const transformEmotion = (emotionArray) => {
+        const result = {};
+        emotionArray.forEach((value, idx) => {
+            result[emotionLabels[idx]] = value;
+        });
+        return result;
     };
 
     const EmotionBar = ({ emotions }) => {
         if (!emotions || Object.keys(emotions).length === 0) return null;
 
+        const MIN_PERCENT = 9;
+
         const emotionEntries = Object.entries(emotions);
+
+        // 10% 이상 감정만 필터링
+        const majorEmotions = emotionEntries.filter(
+            ([, percent]) => percent >= MIN_PERCENT
+        );
+        const otherEmotions = emotionEntries.filter(
+            ([, percent]) => percent < MIN_PERCENT
+        );
+
+        // 기타 감정 합산
+        const otherTotal = otherEmotions.reduce(
+            (acc, [, percent]) => acc + percent,
+            0
+        );
+
+        // 최종 렌더링용 배열
+        const displayEmotions = [...majorEmotions];
+        if (otherTotal > 0) {
+            displayEmotions.push(['기타', otherTotal]);
+        }
+
+        displayEmotions.sort((a, b) => {
+            if (a[0] === '기타') return 1; // a가 기타 → 뒤로
+            if (b[0] === '기타') return -1; // b가 기타 → 앞으로
+            return b[1] - a[1]; // 퍼센트 기준 내림차순
+        });
 
         return (
             <div
@@ -41,7 +82,7 @@ const Calendar = () => {
             >
                 {/* 위쪽 (홀수 인덱스) */}
                 <div style={{ display: 'flex' }}>
-                    {emotionEntries.map(([emotion, percent], index) => (
+                    {displayEmotions.map(([emotion, percent], index) => (
                         <div
                             key={`top-${index}`}
                             style={{
@@ -55,7 +96,7 @@ const Calendar = () => {
                                 height: '14px',
                             }}
                         >
-                            {emotion} {percent}%
+                            {emotion} {percent.toFixed(1)}%
                         </div>
                     ))}
                 </div>
@@ -70,7 +111,7 @@ const Calendar = () => {
                         margin: '2px 0',
                     }}
                 >
-                    {emotionEntries.map(([emotion, percent], index) => (
+                    {displayEmotions.map(([emotion, percent], index) => (
                         <div
                             key={`bar-${index}`}
                             style={{
@@ -78,14 +119,14 @@ const Calendar = () => {
                                 backgroundColor:
                                     emotionColors[emotion] || '#ccc',
                             }}
-                            title={`${emotion} ${percent}%`}
+                            title={`${emotion} ${percent.toFixed(1)}%`}
                         />
                     ))}
                 </div>
 
                 {/* 아래쪽 (짝수 인덱스) */}
                 <div style={{ display: 'flex' }}>
-                    {emotionEntries.map(([emotion, percent], index) => (
+                    {displayEmotions.map(([emotion, percent], index) => (
                         <div
                             key={`bottom-${index}`}
                             style={{
@@ -99,7 +140,7 @@ const Calendar = () => {
                                 height: '14px',
                             }}
                         >
-                            {emotion} {percent}%
+                            {emotion} {percent.toFixed(1)}%
                         </div>
                     ))}
                 </div>
@@ -107,62 +148,142 @@ const Calendar = () => {
         );
     };
 
-    // 임시 일기
-    const diaryData = {
-        '2025년 5월 14일 수요일': {
-            emotions: {
-                기쁨: 90,
-                슬픔: 10,
-            },
-            content: `오늘은 날씨가 정말 좋았다.
-            그래서 친구들과 함께 바다에 놀러 갔다.
-            시원한 바닷바람을 맞으며 앉아 있으니 기분이 너무 좋았다.
-            여기서 살고 싶다는 생각이 절로 들었다.
-            이런 날이 자주 있었으면 좋겠다! 🌊☀️😊`,
-            image: sea,
-        },
-        '2025년 5월 19일 월요일': {
-            emotions: {
-                슬픔: 50,
-                불안: 25,
-                기쁨: 15,
-                상처: 10,
-            },
-            content: `오늘은 뒷산에 올라가서 도시를 내려다봤다.
-            하늘은 노을에 물들어 분홍빛과 주황빛이 어우러졌고, 멀리 빌딩 숲 사이로 시그니엘이 눈에 띄었다.
-            참, 저 건물은 어디서 봐도 유난히 높고 번쩍인다.
-            나는 아마 평생 저런 곳에선 살지 못하겠지. 아니, 그럴 일은 없을 거야.
-
-            그런 생각이 들자 갑자기 마음이 쿵 내려앉는 기분이었다.
-            그래도... 그 순간만큼은 참 예뻤다.
-            도시는 시끄럽고 숨막히지만, 멀리서 보면 조용하고 반짝인다.
-            나도 저 반짝임 속에서 언젠가는 작은 빛 하나쯤은 낼 수 있을까.
-
-            일단은... 내일도 열심히 살아보자.`,
-            image: city,
-        },
-    };
-
     // 가장 높은 감정 색
     const getDominantEmotionColorClass = (date) => {
-        const dateString = date.toLocaleDateString('ko-KR', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-            weekday: 'long',
+        const diary = diaryData?.find((entry) => {
+            const entryDate = new Date(entry.date);
+            return (
+                entryDate.getFullYear() === date.getFullYear() &&
+                entryDate.getMonth() === date.getMonth() &&
+                entryDate.getDate() === date.getDate()
+            );
         });
 
-        const diary = diaryData[dateString];
-        if (!diary || !diary.emotions) return '';
+        if (!diary) return '';
 
-        const dominantEmotion = Object.entries(diary.emotions).sort(
-            (a, b) => b[1] - a[1]
-        )[0][0];
+        const emotions = diary.emotion;
+        const maxIndex = emotions.indexOf(Math.max(...emotions));
+        const dominant = emotionLabels[maxIndex];
 
-        return `emotion-${dominantEmotion}`;
+        return `emotion-${dominant}`;
     };
 
-    const selectedDiary = diaryData[formattedDate];
+    const onDateChange = (selectedDate) => {
+        const isSameDate =
+            date.getFullYear() === selectedDate.getFullYear() &&
+            date.getMonth() === selectedDate.getMonth() &&
+            date.getDate() === selectedDate.getDate();
+
+        setDate(selectedDate);
+        setResolvedImageUrl('');
+
+        const diary = diaryData.find((entry) => {
+            const entryDate = new Date(entry.date);
+            return (
+                entryDate.getFullYear() === selectedDate.getFullYear() &&
+                entryDate.getMonth() === selectedDate.getMonth() &&
+                entryDate.getDate() === selectedDate.getDate()
+            );
+        });
+
+        setSelectedDiary(diary || null);
+
+        if (isSameDate && diary?.image_url) {
+            fetchResolvedImage(diary.image_url);
+        }
+    };
+
+    useEffect(() => {
+        if (selectedDiary?.image_url) {
+            fetchResolvedImage(selectedDiary.image_url);
+        } else {
+            setResolvedImageUrl('');
+            setIsImageLoading(false);
+        }
+    }, [selectedDiary]);
+
+    useEffect(() => {
+        if (!resolvedImageUrl) return;
+
+        const img = new Image();
+        img.onload = () => {
+            setIsImageLoading(false);
+        };
+        img.onerror = () => {
+            setIsImageLoading(false);
+        };
+        img.src = resolvedImageUrl;
+
+        return () => {
+            img.onload = null;
+            img.onerror = null;
+        };
+    }, [resolvedImageUrl]);
+
+    const token = localStorage.getItem('token');
+
+    useEffect(() => {
+        const fetchDiaries = async () => {
+            try {
+                const response = await fetch(
+                    'https://harutalktalk.duckdns.org/api/chat/diaries',
+                    {
+                        headers: {
+                            accept: 'application/json',
+                            Authorization: `Bearer ${token}`,
+                        },
+                    }
+                );
+                if (!response.ok) throw new Error('서버 응답 실패');
+                const data = await response.json();
+                setDiaryData(data);
+
+                const today = new Date();
+                const todayDiary = data.find((entry) => {
+                    const entryDate = new Date(entry.date);
+                    return (
+                        entryDate.getFullYear() === today.getFullYear() &&
+                        entryDate.getMonth() === today.getMonth() &&
+                        entryDate.getDate() === today.getDate()
+                    );
+                });
+
+                setDate(today);
+                setSelectedDiary(todayDiary || null);
+            } catch (error) {
+                console.error('일기 데이터를 가져오는 중 오류 발생:', error);
+            }
+        };
+
+        fetchDiaries();
+    }, []);
+
+    const fetchResolvedImage = async (rawImageUrl) => {
+        setIsImageLoading(true);
+        try {
+            const response = await fetch(
+                'https://harutalktalk.duckdns.org/api/chat/get-image',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify({ imageurl: rawImageUrl }),
+                }
+            );
+
+            if (!response.ok) throw new Error('이미지 요청 실패');
+
+            const blob = await response.blob();
+            const imageObjectUrl = URL.createObjectURL(blob);
+
+            setResolvedImageUrl(imageObjectUrl);
+        } catch (error) {
+            console.error('이미지 가져오는 중 오류 발생:', error);
+            setResolvedImageUrl('');
+        }
+    };
 
     // 일기 이미지 저장하기
     const diaryRef = useRef(null);
@@ -196,7 +317,7 @@ const Calendar = () => {
             <div className="calendar__content">
                 <div className="calendar__left">
                     <CalendarComponent
-                        onChange={setDate}
+                        onChange={onDateChange}
                         value={date}
                         formatDay={(locale, date) => date.getDate()}
                         tileClassName={({ date }) =>
@@ -208,25 +329,36 @@ const Calendar = () => {
                 <div className="calendar__right" ref={diaryRef}>
                     {selectedDiary ? (
                         <div className="calendar__diary">
-                            <img
-                                className="calendar__diary__img"
-                                src={selectedDiary.image}
-                                alt="일기 이미지"
-                            />
+                            {isImageLoading ? (
+                                <div className="calendar__diary__loading">
+                                    로딩 중...
+                                </div>
+                            ) : (
+                                resolvedImageUrl && (
+                                    <img
+                                        className="calendar__diary__img"
+                                        src={resolvedImageUrl}
+                                        alt="일기 이미지"
+                                        onLoad={() => setIsImageLoading(false)}
+                                    />
+                                )
+                            )}
                             <div className="calendar__diary__info">
                                 <div className="calendar__diary__title">
                                     <div className="calendar__diary__date">
                                         {formattedDate}
                                     </div>
                                     <EmotionBar
-                                        emotions={selectedDiary.emotions}
+                                        emotions={transformEmotion(
+                                            selectedDiary.emotion
+                                        )}
                                     />
                                 </div>
                                 <div className="calendar__diary__content">
-                                    {selectedDiary.content
-                                        .split('\n')
-                                        .map((line, index) => (
-                                            <p key={index}>{line}</p>
+                                    {selectedDiary.summary
+                                        .split(/(?<=\.)\s+/) // 마침표 뒤 공백 기준 분리
+                                        .map((sentence, index) => (
+                                            <p key={index}>{sentence.trim()}</p>
                                         ))}
                                 </div>
                                 <div className="calendar__diary__btns">
@@ -261,14 +393,18 @@ const Calendar = () => {
                         display: 'none',
                     }}
                 >
-                    <img
-                        src={selectedDiary.image}
-                        alt="일기이미지"
-                        style={{ width: '100%', borderRadius: '8px' }}
-                    />
+                    {resolvedImageUrl && (
+                        <img
+                            src={resolvedImageUrl}
+                            alt="일기이미지"
+                            style={{ width: '100%', borderRadius: '8px' }}
+                        />
+                    )}
                     <div style={{ marginTop: '10px' }}>
                         <h2 style={{ marginBottom: '8px' }}>{formattedDate}</h2>
-                        <EmotionBar emotions={selectedDiary.emotions} />
+                        <EmotionBar
+                            emotions={transformEmotion(selectedDiary.emotion)}
+                        />
                         <div
                             style={{
                                 marginTop: '10px',
@@ -276,7 +412,7 @@ const Calendar = () => {
                                 lineHeight: '1.6',
                             }}
                         >
-                            {selectedDiary.content
+                            {selectedDiary.summary
                                 .split('\n')
                                 .map((line, idx) => (
                                     <p key={idx} style={{ margin: '4px 0' }}>
