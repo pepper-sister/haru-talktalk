@@ -36,7 +36,6 @@
 
 .calendar__left {
     flex-shrink: 0;
-    width: auto;
     max-width: 350px;
 }
 
@@ -70,7 +69,7 @@
 /* 캘린더 날짜 */
 .react-calendar__tile {
     padding: 10px !important;
-    font-size: 16px !important;
+    font-size: 18px !important;
     text-align: center !important;
 }
 
@@ -100,7 +99,7 @@
 /* 캘린더 오늘 날짜 */
 .react-calendar__tile--now {
     background: none;
-    color: rgb(255, 204, 0) !important;
+    color: rgb(255, 0, 119) !important;
     font-weight: 800;
 }
 
@@ -129,7 +128,9 @@
 }
 
 .calendar__right {
-    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -142,14 +143,40 @@
 .calendar__diary {
     width: 100%;
     display: flex;
-    /* flex-direction: column; */
     align-items: center;
 }
 
 .calendar__diary__img {
     width: 20vw;
-    height: auto;
+    height: 20vw;
+    object-fit: cover;
     border-radius: 10px;
+}
+
+.calendar__diary__loading {
+    width: 20vw;
+    height: 20vw;
+    border-radius: 10px;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    color: #999;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        background-color: #f0f0f0;
+    }
+    50% {
+        background-color: #e0e0e0;
+    }
+    100% {
+        background-color: #f0f0f0;
+    }
 }
 
 .calendar__diary__info {
@@ -257,8 +284,16 @@
 
     .calendar__diary__img {
         width: 60vw;
+        height: 60vw;
         max-width: 300px;
-        height: auto;
+        max-height: 300px;
+    }
+
+    .calendar__diary__loading {
+        width: 60vw;
+        height: 60vw;
+        max-width: 300px;
+        max-height: 300px;
     }
 
     .calendar__diary__date {
@@ -295,11 +330,11 @@
     .calendar .react-calendar__navigation__arrow,
     .calendar .react-calendar__navigation__label,
     .calendar .react-calendar__year-view__months__month {
-        font-size: 12px;
+        font-size: 12px !important;
     }
 
     .calendar .react-calendar__tile {
-        padding: 8px;
-        font-size: 14px;
+        padding: 8px !important;
+        font-size: 14px !important;
     }
 }
