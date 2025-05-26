@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -7,17 +8,67 @@ import diary from '../assets/diary.png';
 import calendar from '../assets/calendar.png';
 
 const Home = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
     const navigate = useNavigate();
     const { isLoggedIn } = useAuth();
+    const [showModal, setShowModal] = useState(false);
 
-    const handleNavigation = (path) => {
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, []);
+
+    const handleWriteDiary = async () => {
+        if (!isLoggedIn) {
+            alert('로그인을 먼저 해주세요!');
+            navigate('/signin');
+            return;
+        }
+
+        try {
+            const token = localStorage.getItem('token');
+            const response = await fetch(
+                'https://harutalktalk.duckdns.org/api/chat/diaries',
+                {
+                    headers: {
+                        accept: 'application/json',
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            );
+
+            if (!response.ok) throw new Error('일기 조회 실패');
+
+            const data = await response.json();
+
+            const today = new Date();
+            const hasWrittenToday = data.some((entry) => {
+                const entryDate = new Date(entry.date);
+                return (
+                    entryDate.getFullYear() === today.getFullYear() &&
+                    entryDate.getMonth() === today.getMonth() &&
+                    entryDate.getDate() === today.getDate()
+                );
+            });
+
+            if (hasWrittenToday) {
+                setShowModal(true); // 모달 표시
+            } else {
+                navigate('/chat');
+            }
+        } catch (error) {
+            console.error('오늘 일기 여부 확인 중 오류:', error);
+        }
+    };
+
+    const handleCloseModal = () => {
+        setShowModal(false);
+    };
+
+    const handleSeeDiary = () => {
         if (!isLoggedIn) {
             alert('로그인을 먼저 해주세요!');
             navigate('/signin');
         } else {
-            navigate(path);
+            navigate('/emotion');
         }
     };
 
@@ -36,14 +87,11 @@ const Home = () => {
                 <div className="home__top__list">
                     <button
                         className="home__top__write"
-                        onClick={() => handleNavigation('/chat')}
+                        onClick={handleWriteDiary}
                     >
                         일기 쓰기 시작하기
                     </button>
-                    <button
-                        className="home__top__see"
-                        onClick={() => handleNavigation('/emotion')}
-                    >
+                    <button className="home__top__see" onClick={handleSeeDiary}>
                         일기 보기
                     </button>
                 </div>
@@ -172,6 +220,34 @@ const Home = () => {
                     }}
                 />
             </div>
+
+            {showModal && (
+                <div
+                    className="home__modal__overlay"
+                    onClick={handleCloseModal}
+                >
+                    <div
+                        className="home__modal"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <p>오늘은 이미 일기를 작성했어요!</p>
+                        <div className="home__modal__btn">
+                            <button
+                                className="home__modal__okbtn"
+                                onClick={handleCloseModal}
+                            >
+                                확인
+                            </button>
+                            <button
+                                className="home__modal__seebtn"
+                                onClick={handleSeeDiary}
+                            >
+                                일기 보기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
