@@ -15,22 +15,10 @@ const Chat = () => {
     const [summaryDone, setSummaryDone] = useState(false);
     const [diaryComplete, setDiaryComplete] = useState(false);
 
-    const [date, setDate] = useState('');
-    const [mood] = useState('행복 😊');
     const [, setDiaries] = useState([]);
 
     const completeRef = useRef(null);
-
-    useEffect(() => {
-        const today = new Date();
-        const formattedDate = today.toLocaleDateString('ko-KR', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-            weekday: 'long',
-        });
-        setDate(formattedDate);
-    }, []);
+    const sendBtnRef = useRef(null);
 
     useEffect(() => {
         const welcomeMessage = {
@@ -48,49 +36,88 @@ const Chat = () => {
         });
     }, [messages, input]);
 
-    const sendMessage = () => {
+    const sendMessage = async () => {
         if (!input.trim()) return;
 
+        sendBtnRef.current.disabled = true;
+
         const userMessage = { sender: 'user', text: input };
-        const botResponse = { sender: 'bot', text: generateBotResponse(input) };
-
-        let updatedMessages = [...messages, userMessage, botResponse];
-        const newDialogueCount = dialogueCount + 1;
-
-        setMessages(updatedMessages);
+        setMessages((prev) => [...prev, userMessage]);
         setInput('');
-        setDialogueCount(newDialogueCount);
-    };
+        setDialogueCount((prev) => prev + 1);
 
-    // TODO: 백엔드 연결로 챗봇 기능 추가
+        try {
+            const response = await fetch(
+                'https://harutalktalk.duckdns.org/api/chat/talk',
+                {
+                    method: 'POST',
+                    headers: {
+                        accept: 'application/json',
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: input }),
+                }
+            );
 
-    const generateBotResponse = (message) => {
-        if (message.includes('날씨')) {
-            return '그랬구나! 날씨가 좋으면 기분도 좋지~ 그래서 오늘 무슨 일을 했어? ☀️';
-        } else if (message.includes('바다')) {
-            return '와~ 바다에 갔구나! 바닷바람이 기분 좋았겠다. 가장 즐거웠던 순간은 언제였어? 🌊';
-        } else if (message.includes('바람')) {
-            return '시원한 바람이 기분을 날아가게 했겠네! 어떤 생각이 들었어? 🌬️';
-        } else if (message.includes('살고싶다')) {
-            return '그만큼 마음에 들었나 보네! 거기서 살면 어떤 하루를 보내고 싶어? 🏖️';
-        } else if (message.includes('일기 작성 완료')) {
-            return '일기 요약을 준비하고 있어! 잠시만 기다려 봐 📝';
+            if (!response.ok) throw new Error('서버 응답 실패');
+
+            const data = await response.json();
+
+            const botMessage = {
+                sender: 'bot',
+                text: data.response || '응답을 받아올 수 없었어요 😢',
+            };
+
+            sendBtnRef.current.disabled = false;
+
+            setMessages((prev) => [...prev, botMessage]);
+        } catch (error) {
+            const errorMessage = {
+                sender: 'bot',
+                text: '오류가 발생했어요. 잠시 후 다시 시도해 주세요. ⚠️',
+            };
+            setMessages((prev) => [...prev, errorMessage]);
+            console.error(error);
         }
-        return '계속 이야기해 줘! 더 기억에 남는 일이 있어? 😊';
     };
 
-    const handleDiaryCompletion = () => {
+    const handleDiaryCompletion = async () => {
+        document.getElementById('diary__bottom__input').disabled = true;
+        document.getElementById('diary__bottom__input').placeholder =
+            '일기 요약 중...';
+        sendBtnRef.current.disabled = true;
+
         const todayDiary = {
-            date: date,
-            messages: messages.filter((msg) => msg.sender === 'user'),
-            mood: mood,
+            conversation: messages.map((msg) => ({
+                speaker: msg.sender === 'user' ? 'user' : 'ai',
+                message: msg.text,
+            })),
         };
 
         setDiaries((prev) => [...prev, todayDiary]);
         setDiaryComplete(true);
 
-        setTimeout(() => {
+        const token = localStorage.getItem('token');
+
+        try {
+            const response = await fetch(
+                'https://harutalktalk.duckdns.org/api/chat/save',
+                {
+                    method: 'POST',
+                    headers: {
+                        accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify(todayDiary),
+                }
+            );
+
+            if (!response.ok) throw new Error('요약 요청 실패');
+
             setSummaryDone(true);
+            document.getElementById('diary__bottom__input').placeholder =
+                '일기 작성 완료!';
             setMessages((prev) => [
                 ...prev,
                 {
@@ -98,7 +125,9 @@ const Chat = () => {
                     text: '일기 작성이 완료되었어! 일기를 확인해봐! 📘',
                 },
             ]);
-        }, 3000);
+        } catch (error) {
+            console.error(error);
+        }
     };
 
     return (
@@ -114,10 +143,7 @@ const Chat = () => {
                         {messages.map((msg, index) => (
                             <div
                                 key={index}
-                                className={`message ${msg.sender} ${msg.clickable ? 'clickable' : ''}`}
-                                onClick={() => {
-                                    msg.clickable && handleMessageClick();
-                                }}
+                                className={`message ${msg.sender}`}
                             >
                                 {msg.sender === 'bot' && (
                                     <img
@@ -133,8 +159,9 @@ const Chat = () => {
 
                     <div className="diary__bottom">
                         <textarea
+                            id="diary__bottom__input"
                             className="diary__bottom__input"
-                            placeholder="메시지를 입력하세요."
+                            placeholder={'메시지를 입력하세요.'}
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
                             onKeyPress={(e) => {
@@ -144,8 +171,9 @@ const Chat = () => {
                                 }
                             }}
                         />
-                        <div
+                        <button
                             className="diary__bottom__send"
+                            ref={sendBtnRef}
                             onClick={sendMessage}
                         >
                             <img
@@ -153,7 +181,7 @@ const Chat = () => {
                                 className="diary__bottom__send__icon"
                                 alt="전송"
                             />
-                        </div>
+                        </button>
                     </div>
 
                     <div className="diary__complete" ref={completeRef}>
@@ -166,9 +194,7 @@ const Chat = () => {
                         </button>
                         <button
                             className="complete__view"
-                            onClick={() =>
-                                navigate('/emotion', { state: { date: date } })
-                            }
+                            onClick={() => navigate('/emotion')}
                             disabled={!summaryDone}
                         >
                             일기 보러가기
