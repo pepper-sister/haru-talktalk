@@ -329,6 +329,7 @@ const Calendar = () => {
                 </div>
 
                 <div className="calendar__right" ref={diaryRef}>
+                    <button>일기보기</button>
                     {selectedDiary ? (
                         <div className="calendar__diary">
                             {isImageLoading ? (
