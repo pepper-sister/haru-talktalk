@@ -41,12 +41,7 @@ const Chat = () => {
 
         sendBtnRef.current.disabled = true;
 
-        const userMessage = {
-            sender: 'user',
-            text: input,
-        };
-        const newMessages = [...messages, userMessage];
-        setMessages(newMessages);
+        const userMessage = { sender: 'user', text: input };
         setMessages((prev) => [...prev, userMessage]);
         setInput('');
         setDialogueCount((prev) => prev + 1);
