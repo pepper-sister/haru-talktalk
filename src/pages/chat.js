@@ -41,7 +41,12 @@ const Chat = () => {
 
         sendBtnRef.current.disabled = true;
 
-        const userMessage = { sender: 'user', text: input };
+        const userMessage = {
+            sender: 'user',
+            text: input,
+        };
+        const newMessages = [...messages, userMessage];
+        setMessages(newMessages);
         setMessages((prev) => [...prev, userMessage]);
         setInput('');
         setDialogueCount((prev) => prev + 1);
@@ -55,7 +60,13 @@ const Chat = () => {
                         accept: 'application/json',
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify({ message: input }),
+                    body: JSON.stringify({
+                        message: input,
+                        conversation: messages.map((msg) => ({
+                            speaker: msg.sender === 'user' ? 'user' : 'ai',
+                            message: msg.text,
+                        })),
+                    }),
                 }
             );
 
