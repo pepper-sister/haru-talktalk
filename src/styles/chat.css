@@ -195,6 +195,7 @@
 .complete__view:disabled {
     background-color: var(--disable-bg-color);
     color: var(--disable-txt-color);
+    cursor: auto;
 }
 
 /* 태블릿 반응형 */
