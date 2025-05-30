@@ -182,7 +182,7 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    background-color: var(--bg-bottom-color);
+    background-color: var(--bg-bottomtap-color);
     padding: 80px 32px;
     gap: 24px;
     position: relative;

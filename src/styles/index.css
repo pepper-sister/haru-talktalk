@@ -31,6 +31,7 @@ body {
         #fff 100%
     );
     --bg-bottom-color: #18181b;
+    --bg-bottomtap-color: #18181b;
     --txt-color: black;
     --txt-reverse-color: white;
     --txt-info-color: #71717a;
@@ -65,6 +66,7 @@ body {
         black 100%
     );
     --bg-bottom-color: rgba(255, 255, 255, 0.1);
+    --bg-bottomtap-color: rgb(157 157 157 / 31%);
     --txt-color: white;
     --txt-reverse-color: black;
     --txt-info-color: #a5a5b1;
