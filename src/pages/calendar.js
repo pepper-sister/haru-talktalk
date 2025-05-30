@@ -329,23 +329,26 @@ const Calendar = () => {
                 </div>
 
                 <div className="calendar__right" ref={diaryRef}>
-                    <button>일기보기</button>
                     {selectedDiary ? (
                         <div className="calendar__diary">
-                            {isImageLoading ? (
-                                <div className="calendar__diary__loading">
-                                    로딩 중...
-                                </div>
-                            ) : (
-                                resolvedImageUrl && (
-                                    <img
-                                        className="calendar__diary__img"
-                                        src={resolvedImageUrl}
-                                        alt="일기 이미지"
-                                        onLoad={() => setIsImageLoading(false)}
-                                    />
-                                )
-                            )}
+                            <div className="calendar__diary__imgsection">
+                                {isImageLoading ? (
+                                    <div className="calendar__diary__loading">
+                                        로딩 중...
+                                    </div>
+                                ) : (
+                                    resolvedImageUrl && (
+                                        <img
+                                            className="calendar__diary__img"
+                                            src={resolvedImageUrl}
+                                            alt="일기 이미지"
+                                            onLoad={() =>
+                                                setIsImageLoading(false)
+                                            }
+                                        />
+                                    )
+                                )}
+                            </div>
                             <div className="calendar__diary__info">
                                 <div className="calendar__diary__title">
                                     <div className="calendar__diary__date">
