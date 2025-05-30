@@ -194,7 +194,7 @@ const Chat = () => {
                         <button
                             className="complete__write"
                             onClick={handleDiaryCompletion}
-                            disabled={dialogueCount < 4 || diaryComplete}
+                            disabled={dialogueCount < 3 || diaryComplete}
                         >
                             일기 작성 완료
                         </button>
