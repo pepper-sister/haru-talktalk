@@ -29,12 +29,12 @@ const Chat = () => {
     }, []);
 
     useEffect(() => {
-        completeRef.current?.scrollIntoView({
+        completeRef.current.scrollIntoView({
             behavior: 'smooth',
             block: 'end',
             inline: 'nearest',
         });
-    }, [messages, input]);
+    }, [messages]);
 
     const sendMessage = async () => {
         if (!input.trim()) return;
@@ -190,7 +190,7 @@ const Chat = () => {
                         </button>
                     </div>
 
-                    <div className="diary__complete" ref={completeRef}>
+                    <div className="diary__complete">
                         <button
                             className="complete__write"
                             onClick={handleDiaryCompletion}
@@ -206,6 +206,8 @@ const Chat = () => {
                             일기 보러가기
                         </button>
                     </div>
+
+                    <div ref={completeRef}></div>
                 </div>
             </div>
         </div>
