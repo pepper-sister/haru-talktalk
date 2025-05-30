@@ -99,8 +99,8 @@
 /* 캘린더 오늘 날짜 */
 .react-calendar__tile--now {
     background: none;
-    color: rgb(255, 0, 119) !important;
-    font-weight: 800;
+    color: #d5bdaf !important;
+    font-weight: 900;
 }
 
 .react-calendar__tile {
