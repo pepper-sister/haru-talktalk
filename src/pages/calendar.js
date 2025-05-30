@@ -77,7 +77,7 @@ const Calendar = () => {
                 style={{
                     marginTop: '10px',
                     marginBottom: '8px',
-                    maxWidth: '100%',
+                    maxWidth: '90%',
                 }}
             >
                 {/* 위쪽 (홀수 인덱스) */}
