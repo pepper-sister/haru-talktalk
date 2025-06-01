@@ -329,7 +329,7 @@ const Calendar = () => {
                 </div>
 
                 <div className="calendar__right" ref={diaryRef}>
-                    <button>일기보기</button>
+                    <button>대화내용 보기</button>
                     {selectedDiary ? (
                         <div className="calendar__diary">
                             <div className="calendar__diary__imgsection">
