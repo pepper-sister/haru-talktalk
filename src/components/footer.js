@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import '../styles/footer.css';
 
-import example from '../assets/example.svg';
+import hyojeong from '../assets/hyojeong.png';
+// import gyemu from '../assets/gyemu.png';
+import hyojun from '../assets/hyojun.png';
+import yujeong from '../assets/yujeong.png';
 
 const Footer = () => {
     const [modalContent, setModalContent] = useState(null);
@@ -12,7 +15,7 @@ const Footer = () => {
         navigator.clipboard
             .writeText(email)
             .then(() => {
-                alert(`이메일 복사: ${email}으로 문의사항을 보내주세요.`);
+                alert(`이메일 복사됨! ${email}으로 문의사항을 보내주세요.`);
             })
             .catch((err) => {
                 console.error('이메일 복사 실패', err);
@@ -63,8 +66,8 @@ const Footer = () => {
                                 <div className="footer__modal__person">
                                     <img
                                         className="modal__person__img"
-                                        src={example}
-                                        alt="각자 프로필"
+                                        src={hyojeong}
+                                        alt="권효정"
                                     />
                                     <div className="modal__person__info">
                                         <div className="modal__person__name">
@@ -78,8 +81,8 @@ const Footer = () => {
                                 <div className="footer__modal__person">
                                     <img
                                         className="modal__person__img"
-                                        src={example}
-                                        alt="각자 프로필"
+                                        src={gyemu}
+                                        alt="이계무"
                                     />
                                     <div className="modal__person__info">
                                         <div className="modal__person__name">
@@ -93,8 +96,8 @@ const Footer = () => {
                                 <div className="footer__modal__person">
                                     <img
                                         className="modal__person__img"
-                                        src={example}
-                                        alt="각자 프로필"
+                                        src={hyojun}
+                                        alt="이효준"
                                     />
                                     <div className="modal__person__info">
                                         <div className="modal__person__name">
@@ -108,8 +111,8 @@ const Footer = () => {
                                 <div className="footer__modal__person">
                                     <img
                                         className="modal__person__img"
-                                        src={example}
-                                        alt="각자 프로필"
+                                        src={yujeong}
+                                        alt="정유정"
                                     />
                                     <div className="modal__person__info">
                                         <div className="modal__person__name">
