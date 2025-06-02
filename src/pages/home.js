@@ -35,7 +35,7 @@ const Home = () => {
                 }
             );
 
-            if (!response.ok) throw new Error('일기 조회 실패');
+            if (!response.ok) throw new Error('데이터 조회 실패');
 
             const data = await response.json();
 
@@ -56,7 +56,7 @@ const Home = () => {
                 navigate('/chat');
             }
         } catch (error) {
-            console.error('오늘 일기 여부 확인 중 오류:', error);
+            console.error('오늘 기록 여부 확인 중 오류:', error);
         }
     };
 
@@ -82,18 +82,18 @@ const Home = () => {
                     나만의 AI 친구
                 </div>
                 <div className="home__top__subtitle">
-                    당신의 하루를 기록하고, 감정을 분석하여 해석해주는 따뜻한 AI
-                    기반 일기 웹앱
+                    당신의 하루를 위로하고, <br />
+                    분석하여 기록해주는 AI 서비스
                 </div>
                 <div className="home__top__list">
                     <button
                         className="home__top__write"
                         onClick={handleWriteDiary}
                     >
-                        일기 쓰기 시작하기
+                        대화 시작하기
                     </button>
                     <button className="home__top__see" onClick={handleSeeDiary}>
-                        일기 보기
+                        기록 보기
                     </button>
                 </div>
 
@@ -151,8 +151,9 @@ const Home = () => {
                             나의 하루 기록하기
                         </div>
                         <div className="home__middle__info__subtitle">
-                            AI와 대화하듯 일기를 작성하고, 감정을 분석해
-                            이미지와 노래로 표현합니다.
+                            AI와 대화하며 오늘을 기록하고, <br />
+                            하루 요약과 감정 분석, 오늘의 이미지를 받을 수
+                            있습니다.
                         </div>
                     </div>
                     <div className="home__middle__info">
@@ -165,8 +166,9 @@ const Home = () => {
                             감정으로 보는 나의 하루
                         </div>
                         <div className="home__middle__info__subtitle">
-                            달력에서 감정 색상으로 하루를 확인하고 매일의 일기를
-                            확인할 수 있습니다.
+                            달력에서 감정 색상으로 매일매일의 감정변화를 확인할
+                            수 있고, <br />
+                            나의 기록을 보고 저장할 수 있습니다.
                         </div>
                     </div>
                 </div>
