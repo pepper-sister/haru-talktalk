@@ -90,7 +90,7 @@ const Chat = () => {
     const handleDiaryCompletion = async () => {
         document.getElementById('diary__bottom__input').disabled = true;
         document.getElementById('diary__bottom__input').placeholder =
-            '일기 요약 중...';
+            '대화 요약 중...';
         sendBtnRef.current.disabled = true;
 
         const todayDiary = {
@@ -123,12 +123,12 @@ const Chat = () => {
 
             setSummaryDone(true);
             document.getElementById('diary__bottom__input').placeholder =
-                '일기 작성 완료!';
+                '대화 요약 완료!';
             setMessages((prev) => [
                 ...prev,
                 {
                     sender: 'bot',
-                    text: '일기 작성이 완료되었어! 일기를 확인해봐! 📘',
+                    text: '대화 요약이 완료되었어! 오늘을 확인해봐! 📘',
                 },
             ]);
         } catch (error) {
@@ -196,14 +196,14 @@ const Chat = () => {
                             onClick={handleDiaryCompletion}
                             disabled={dialogueCount < 3 || diaryComplete}
                         >
-                            일기 작성 완료
+                            대화 완료
                         </button>
                         <button
                             className="complete__view"
                             onClick={() => navigate('/emotion')}
                             disabled={!summaryDone}
                         >
-                            일기 보러가기
+                            요약 보러가기
                         </button>
                     </div>
 

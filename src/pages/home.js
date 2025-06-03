@@ -51,7 +51,7 @@ const Home = () => {
 
             if (hasWrittenToday) {
                 // setShowModal(true); // 모달 표시
-                navigate('/chat'); // 나중에 지우기 (하루 일기 제한 없앰)
+                navigate('/chat'); // 나중에 지우기 (하루 대화 제한 없앰)
             } else {
                 navigate('/chat');
             }
@@ -233,7 +233,7 @@ const Home = () => {
                         className="home__modal"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <p>오늘은 이미 일기를 작성했어요!</p>
+                        <p>오늘은 이미 대화를 완료했어요!</p>
                         <div className="home__modal__btn">
                             <button
                                 className="home__modal__okbtn"
@@ -245,7 +245,7 @@ const Home = () => {
                                 className="home__modal__seebtn"
                                 onClick={handleSeeDiary}
                             >
-                                일기 보기
+                                오늘 보기
                             </button>
                         </div>
                     </div>

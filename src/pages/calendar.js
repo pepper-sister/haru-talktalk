@@ -251,7 +251,7 @@ const Calendar = () => {
                 setDate(today);
                 setSelectedDiary(todayDiary || null);
             } catch (error) {
-                console.error('일기 데이터를 가져오는 중 오류 발생:', error);
+                console.error('오늘 데이터를 가져오는 중 오류 발생:', error);
             }
         };
 
@@ -285,7 +285,7 @@ const Calendar = () => {
         }
     };
 
-    // 일기 이미지 저장하기
+    // 이미지 저장하기
     const diaryRef = useRef(null);
     const exportRef = useRef(null);
 
@@ -303,7 +303,7 @@ const Calendar = () => {
         exportRef.current.style.display = 'none';
 
         const link = document.createElement('a');
-        link.download = `하루톡톡-${formattedDate} 일기.png`;
+        link.download = `하루톡톡-${formattedDate}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
     };
@@ -314,7 +314,8 @@ const Calendar = () => {
         <div className="calendar">
             <div className="calendar__title">월간 감정 캘린더</div>
             <div className="calendar__subtitle">
-                날짜를 클릭하면 해당 일의 일기와 감정 분석을 볼 수 있습니다.
+                날짜를 클릭하면 해당 일의 대화와 요약, 감정 분석을 볼 수
+                있습니다.
             </div>
             <div className="calendar__content">
                 <div className="calendar__left">
@@ -329,7 +330,6 @@ const Calendar = () => {
                 </div>
 
                 <div className="calendar__right" ref={diaryRef}>
-                    <button>대화내용 보기</button>
                     {selectedDiary ? (
                         <div className="calendar__diary">
                             <div className="calendar__diary__imgsection">
@@ -342,7 +342,7 @@ const Calendar = () => {
                                         <img
                                             className="calendar__diary__img"
                                             src={resolvedImageUrl}
-                                            alt="일기 이미지"
+                                            alt="이미지"
                                             onLoad={() =>
                                                 setIsImageLoading(false)
                                             }
@@ -381,14 +381,14 @@ const Calendar = () => {
                     ) : (
                         <div className="calendar__msg">
                             <p>
-                                날짜를 선택하면 해당 일의 일기를 볼 수 있어요.
+                                날짜를 선택하면 해당 일의 요약을 볼 수 있어요.
                             </p>
                         </div>
                     )}
                 </div>
             </div>
 
-            {/* 일기 저장 레이아웃 */}
+            {/* 저장 레이아웃 */}
             {selectedDiary && (
                 <div
                     ref={exportRef}
@@ -403,7 +403,7 @@ const Calendar = () => {
                     {resolvedImageUrl && (
                         <img
                             src={resolvedImageUrl}
-                            alt="일기이미지"
+                            alt="이미지"
                             style={{ width: '100%', borderRadius: '8px' }}
                         />
                     )}
