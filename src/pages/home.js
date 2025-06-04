@@ -50,8 +50,8 @@ const Home = () => {
             });
 
             if (hasWrittenToday) {
-                // setShowModal(true); // 모달 표시
-                navigate('/chat'); // 나중에 지우기 (하루 대화 제한 없앰)
+                setShowModal(true); // 모달 표시
+                // navigate('/chat'); // 나중에 지우기 (하루 대화 제한 없앰)
             } else {
                 navigate('/chat');
             }
