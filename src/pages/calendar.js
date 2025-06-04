@@ -10,6 +10,8 @@ const Calendar = () => {
     const [diaryData, setDiaryData] = useState([]);
     const [resolvedImageUrl, setResolvedImageUrl] = useState('');
     const [isImageLoading, setIsImageLoading] = useState(false);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [messages, setMessages] = useState([]);
 
     const formattedDate = date.toLocaleDateString('ko-KR', {
         year: 'numeric',
@@ -186,6 +188,16 @@ const Calendar = () => {
             );
         });
 
+        if (diary?.conversation) {
+            const formatted = diary.conversation.map((msg) => ({
+                sender: msg.speaker === 'user' ? 'user' : 'ai',
+                text: msg.message,
+            }));
+            setMessages(formatted);
+        } else {
+            setMessages([]);
+        }
+
         setSelectedDiary(diary || null);
 
         if (isSameDate && diary?.image_url) {
@@ -247,6 +259,14 @@ const Calendar = () => {
                         entryDate.getDate() === today.getDate()
                     );
                 });
+
+                const formattedMessages =
+                    todayDiary?.conversation?.map((msg) => ({
+                        sender: msg.speaker === 'user' ? 'user' : 'ai',
+                        text: msg.message,
+                    })) || [];
+
+                setMessages(formattedMessages);
 
                 setDate(today);
                 setSelectedDiary(todayDiary || null);
@@ -370,7 +390,13 @@ const Calendar = () => {
                                 </div>
                                 <div className="calendar__diary__btns">
                                     <button
-                                        className="calendar__btn"
+                                        className="calendar__btn1"
+                                        onClick={() => setIsModalOpen(true)}
+                                    >
+                                        대화보기
+                                    </button>
+                                    <button
+                                        className="calendar__btn2"
                                         onClick={handleSaveImage}
                                     >
                                         저장하기
@@ -387,6 +413,65 @@ const Calendar = () => {
                     )}
                 </div>
             </div>
+
+            {/* 대화 모달 */}
+            {isModalOpen && (
+                <div
+                    className="calendar__modal__bg"
+                    onClick={() => setIsModalOpen(false)}
+                >
+                    <div
+                        className="calendar__modal__content"
+                        onClick={(e) => e.stopPropagation()} // 모달 내부 클릭 시 닫히지 않게
+                    >
+                        <div className="calendar__modal__header">
+                            <span>{formattedDate}의 대화 내용</span>
+                            <button
+                                className="calendar__modal__close"
+                                onClick={() => setIsModalOpen(false)}
+                            >
+                                ×
+                            </button>
+                        </div>
+                        <div
+                            style={{
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '6px',
+                            }}
+                        >
+                            {messages.length === 0 ? (
+                                <div className="calendar__no__chat">
+                                    <p
+                                        style={{
+                                            textAlign: 'center',
+                                            color: '#666',
+                                        }}
+                                    >
+                                        대화가 없습니다.
+                                    </p>
+                                </div>
+                            ) : (
+                                messages.map((msg, index) => (
+                                    <div
+                                        key={index}
+                                        className={`calendar__message calendar__message-${msg.sender}`}
+                                    >
+                                        {msg.sender === 'ai' && (
+                                            <img
+                                                className="calendar__middle__logo"
+                                                src="/logo.png"
+                                                alt="ai"
+                                            />
+                                        )}
+                                        <span>{msg.text}</span>
+                                    </div>
+                                ))
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* 저장 레이아웃 */}
             {selectedDiary && (
