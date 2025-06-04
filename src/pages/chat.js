@@ -128,7 +128,7 @@ const Chat = () => {
                 ...prev,
                 {
                     sender: 'bot',
-                    text: '대화 요약이 완료되었어! 오늘을 확인해봐! 📘',
+                    text: '대화 요약이 완료되었어! 오늘 요약을 확인해봐! 📘',
                 },
             ]);
         } catch (error) {
