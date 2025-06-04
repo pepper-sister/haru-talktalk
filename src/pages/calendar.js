@@ -248,6 +248,7 @@ const Calendar = () => {
                 );
                 if (!response.ok) throw new Error('서버 응답 실패');
                 const data = await response.json();
+                console.log(data);
                 setDiaryData(data);
 
                 const today = new Date();
