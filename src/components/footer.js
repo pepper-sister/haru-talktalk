@@ -2,7 +2,7 @@ import { useState } from 'react';
 import '../styles/footer.css';
 
 import hyojeong from '../assets/hyojeong.png';
-// import gyemu from '../assets/gyemu.png';
+import gyemu from '../assets/gyemu.png';
 import hyojun from '../assets/hyojun.png';
 import yujeong from '../assets/yujeong.png';
 
