@@ -279,6 +279,7 @@ const Calendar = () => {
         fetchDiaries();
     }, []);
 
+    // 백엔드 이미지 표시 연결
     const fetchResolvedImage = async (rawImageUrl) => {
         setIsImageLoading(true);
         try {
