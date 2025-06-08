@@ -87,6 +87,7 @@ const Chat = () => {
         }
     };
 
+    // 대화 요약중 표시
     const handleDiaryCompletion = async () => {
         document.getElementById('diary__bottom__input').disabled = true;
         document.getElementById('diary__bottom__input').placeholder =
