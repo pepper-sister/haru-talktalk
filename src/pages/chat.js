@@ -36,6 +36,7 @@ const Chat = () => {
         });
     }, [messages]);
 
+    // 메시지 전송 & 챗봇 대답 받아오기
     const sendMessage = async () => {
         if (!input.trim()) return;
 
