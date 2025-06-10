@@ -330,8 +330,6 @@ const Calendar = () => {
         link.click();
     };
 
-    // TODO: 대화 내용 보여주는 모달창 필요
-
     return (
         <div className="calendar">
             <div className="calendar__title">월간 감정 캘린더</div>
