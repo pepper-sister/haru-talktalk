@@ -1,11 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import '../styles/signin.css';
 
 const Signin = () => {
-    window.scrollTo({ top: 0 });
-
     const [name, setName] = useState('');
     const [pw, setPw] = useState('');
     const [nameError, setNameError] = useState('');
@@ -14,6 +12,10 @@ const Signin = () => {
 
     const navigate = useNavigate();
     const { login } = useAuth();
+
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, []);
 
     // 오류 체크
     const errorCheck = async () => {

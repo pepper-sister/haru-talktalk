@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import '../styles/signup.css';
 
 const Signup = () => {
-    window.scrollTo({ top: 0 });
-
     const [email, setEmail] = useState('');
     const [name, setName] = useState('');
     const [pw1, setPw1] = useState('');
@@ -15,6 +13,10 @@ const Signup = () => {
     const [nameError, setNameError] = useState('');
     const [pw1Error, setPw1Error] = useState('');
     const [pw2Error, setPw2Error] = useState('');
+
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, []);
 
     const navigate = useNavigate();
 

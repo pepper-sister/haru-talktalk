@@ -13,6 +13,10 @@ const Calendar = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [messages, setMessages] = useState([]);
 
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, []);
+
     const formattedDate = date.toLocaleDateString('ko-KR', {
         year: 'numeric',
         month: 'long',
