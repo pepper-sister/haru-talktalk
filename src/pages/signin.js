@@ -69,6 +69,12 @@ const Signin = () => {
         }
     };
 
+    const handleKeyPress = (e) => {
+        if (e.key === 'Enter') {
+            errorCheck();
+        }
+    };
+
     return (
         <div className="signin">
             <div className="signin__top">로그인</div>
@@ -87,6 +93,7 @@ const Signin = () => {
                     placeholder="비밀번호를 입력해 주세요."
                     value={pw}
                     onChange={(e) => setPw(e.target.value)}
+                    onKeyPress={handleKeyPress}
                 />
                 <div className="error">{pwError}</div>
                 <button className="signin__btn" onClick={errorCheck}>

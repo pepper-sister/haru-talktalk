@@ -91,6 +91,12 @@ const Signup = () => {
         }
     };
 
+    const handleKeyPress = (e) => {
+        if (e.key === 'Enter') {
+            errorCheck();
+        }
+    };
+
     return (
         <div className="signup">
             <div className="signup__top">회원가입</div>
@@ -125,6 +131,7 @@ const Signup = () => {
                     placeholder="비밀번호를 다시 입력해 주세요."
                     value={pw2}
                     onChange={(e) => setPw2(e.target.value)}
+                    onKeyPress={handleKeyPress}
                 />
                 <div className="error">{pw2Error}</div>
                 <button className="signup__btn" onClick={errorCheck}>
