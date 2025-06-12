@@ -5,8 +5,6 @@ import send from '../assets/send.svg';
 import '../styles/chat.css';
 
 const Chat = () => {
-    window.scrollTo({ top: 0 });
-
     const navigate = useNavigate();
 
     const [messages, setMessages] = useState([]);
@@ -21,6 +19,8 @@ const Chat = () => {
     const sendBtnRef = useRef(null);
 
     useEffect(() => {
+        window.scrollTo({ top: 0 });
+
         const welcomeMessage = {
             sender: 'bot',
             text: '안녕! 오늘 하루는 어땠어? 😊',
@@ -29,11 +29,12 @@ const Chat = () => {
     }, []);
 
     useEffect(() => {
-        completeRef.current.scrollIntoView({
-            behavior: 'smooth',
-            block: 'end',
-            inline: 'nearest',
-        });
+        if (completeRef.current) {
+            completeRef.current.scrollIntoView({
+                behavior: 'smooth',
+                block: 'end',
+            });
+        }
     }, [messages]);
 
     // 메시지 전송 & 챗봇 대답 받아오기
@@ -46,6 +47,16 @@ const Chat = () => {
         setMessages((prev) => [...prev, userMessage]);
         setInput('');
         setDialogueCount((prev) => prev + 1);
+
+        // 메시지 전송 후 스크롤을 명시적으로 호출
+        setTimeout(() => {
+            if (completeRef.current) {
+                completeRef.current.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'end',
+                });
+            }
+        }, 100); // DOM 업데이트를 기다릴 약간의 지연 시간
 
         try {
             const response = await fetch(
@@ -78,6 +89,15 @@ const Chat = () => {
             sendBtnRef.current.disabled = false;
 
             setMessages((prev) => [...prev, botMessage]);
+            // 봇 메시지 추가 후에도 스크롤
+            setTimeout(() => {
+                if (completeRef.current) {
+                    completeRef.current.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'end',
+                    });
+                }
+            }, 100);
         } catch (error) {
             const errorMessage = {
                 sender: 'bot',
@@ -133,6 +153,15 @@ const Chat = () => {
                     text: '대화 요약이 완료되었어! 오늘 요약을 확인해봐! 📘',
                 },
             ]);
+            // 요약 완료 메시지 추가 후에도 스크롤
+            setTimeout(() => {
+                if (completeRef.current) {
+                    completeRef.current.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'end',
+                    });
+                }
+            }, 100);
         } catch (error) {
             console.error(error);
         }
