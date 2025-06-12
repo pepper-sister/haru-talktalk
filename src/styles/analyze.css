@@ -89,4 +89,8 @@
     .analyze__section h2 {
         font-size: 20px;
     }
+
+    .analyze__section {
+        font-size: 12px;
+    }
 }

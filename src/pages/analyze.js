@@ -27,11 +27,27 @@ const Analyze = () => {
     const [selectedMonth, setSelectedMonth] = useState(new Date());
     const [monthlyData, setMonthlyData] = useState([]);
     const token = localStorage.getItem('token');
+    const chartContainerRef = useRef(null);
+    const [chartWidth, setChartWidth] = useState(0);
 
     const currentMonthNumber = selectedMonth.getMonth() + 1;
 
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, []);
+
+    useEffect(() => {
+        const handleResize = () => {
+            if (chartContainerRef.current) {
+                setChartWidth(chartContainerRef.current.offsetWidth);
+            }
+        };
+
+        handleResize();
+
+        window.addEventListener('resize', handleResize);
+
+        return () => window.removeEventListener('resize', handleResize);
     }, []);
 
     useEffect(() => {
@@ -125,6 +141,11 @@ const Analyze = () => {
         );
     };
 
+    const getPieOuterRadius = () => {
+        if (chartWidth === 0) return '80%';
+        return chartWidth < 480 ? '50%' : '80%';
+    };
+
     return (
         <div className="analyze">
             <div className="analyze__month">
@@ -162,7 +183,10 @@ const Analyze = () => {
                         </p>
                     </div>
                     <div className="analyze__middle">
-                        <div className="analyze__section">
+                        <div
+                            className="analyze__section"
+                            ref={chartContainerRef}
+                        >
                             <h2>감정 비율</h2>
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
@@ -172,7 +196,7 @@ const Analyze = () => {
                                         nameKey="name"
                                         cx="50%"
                                         cy="50%"
-                                        outerRadius="60%"
+                                        outerRadius={getPieOuterRadius()}
                                         label={({ name, percent }) =>
                                             `${name} ${percent.toFixed(1)}%`
                                         }
@@ -197,7 +221,7 @@ const Analyze = () => {
                                 <BarChart data={pieData}>
                                     <XAxis
                                         dataKey="name"
-                                        tick={<CustomTick />} // 커스텀 틱 컴포넌트를 사용합니다.
+                                        tick={<CustomTick />}
                                     />
                                     <YAxis hide={true} />
                                     <Tooltip
