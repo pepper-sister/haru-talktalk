@@ -19,7 +19,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 300px;
+    min-height: 400px;
     color: var(--txt-info-color);
     font-size: 18px;
 }
