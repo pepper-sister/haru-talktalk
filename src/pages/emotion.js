@@ -2,6 +2,7 @@ import { useState } from 'react';
 import '../styles/emotion.css';
 
 import Calendar from './calendar';
+import Analyze from './analyze';
 
 const Emotion = () => {
     const [activeTab, setActiveTab] = useState('calendar');
@@ -16,10 +17,17 @@ const Emotion = () => {
                 >
                     감정 캘린더
                 </button>
+                <button
+                    className={`chat__tap__btn ${activeTab === 'analyze' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('analyze')}
+                >
+                    감정 분석
+                </button>
             </div>
 
             <div className="emotion__content">
                 {activeTab === 'calendar' && <Calendar />}
+                {activeTab === 'analyze' && <Analyze />}
             </div>
         </div>
     );
