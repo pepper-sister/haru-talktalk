@@ -485,7 +485,6 @@ const Calendar = () => {
                         width: '300px',
                         padding: '20px',
                         backgroundColor: 'white',
-                        fontFamily: 'Pretendard, sans-serif',
                         display: 'none',
                     }}
                 >
@@ -500,7 +499,6 @@ const Calendar = () => {
                         <h2
                             style={{
                                 marginBottom: '8px',
-                                fontFamily: 'Pretendard, sans-serif',
                             }}
                         >
                             {formattedDate}
@@ -513,7 +511,6 @@ const Calendar = () => {
                                 marginTop: '10px',
                                 fontSize: '14px',
                                 lineHeight: '1.6',
-                                fontFamily: 'Pretendard, sans-serif',
                             }}
                         >
                             {selectedDiary.summary
@@ -540,7 +537,6 @@ const Calendar = () => {
                                 style={{
                                     display: 'flex',
                                     flexDirection: 'column',
-                                    fontFamily: 'Pretendard, sans-serif',
                                     fontSize: '12px',
                                     fontWeight: '700',
                                     lineHeight: '12px',
