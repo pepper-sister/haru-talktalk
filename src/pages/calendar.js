@@ -21,7 +21,7 @@ const Calendar = () => {
     useEffect(() => {
         const handleResize = () => {
             if (window.innerWidth < 380) {
-                setEmotionLabelFontSize('8px');
+                setEmotionLabelFontSize('9px');
             } else {
                 setEmotionLabelFontSize('11px');
             }
