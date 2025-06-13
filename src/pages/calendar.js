@@ -83,7 +83,7 @@ const Calendar = () => {
                 style={{
                     marginTop: '10px',
                     marginBottom: '8px',
-                    maxWidth: '90%',
+                    maxWidth: '97%',
                 }}
             >
                 {/* 위쪽 (홀수 인덱스) */}
@@ -112,7 +112,7 @@ const Calendar = () => {
                     style={{
                         display: 'flex',
                         height: '8px',
-                        borderRadius: '10px',
+                        borderRadius: '11px',
                         overflow: 'hidden',
                         margin: '2px 0',
                     }}
