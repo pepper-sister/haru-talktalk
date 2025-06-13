@@ -18,7 +18,7 @@ const Emotion = () => {
                     감정 캘린더
                 </button>
                 <button
-                    className={`chat__tap__btn ${activeTab === 'analyze' ? 'active' : ''}`}
+                    className={`emotion__tap__btn ${activeTab === 'analyze' ? 'active' : ''}`}
                     onClick={() => setActiveTab('analyze')}
                 >
                     감정 분석

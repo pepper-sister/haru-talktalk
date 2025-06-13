@@ -27,8 +27,7 @@
     padding: 4px;
 }
 
-.emotion__tap__btn,
-.chat__tap__btn {
+.emotion__tap__btn {
     width: 100%;
     border: none;
     border-radius: 20px;
@@ -41,8 +40,7 @@
     transition: all 0.2s;
 }
 
-.emotion__tap__btn.active,
-.chat__tap__btn.active {
+.emotion__tap__btn.active {
     background-color: var(--tap-select-color);
     color: var(--tap-select-txt-color);
 }
