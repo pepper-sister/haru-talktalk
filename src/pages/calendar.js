@@ -497,7 +497,14 @@ const Calendar = () => {
                         />
                     )}
                     <div style={{ marginTop: '10px' }}>
-                        <h2 style={{ marginBottom: '8px' }}>{formattedDate}</h2>
+                        <h2
+                            style={{
+                                marginBottom: '8px',
+                                fontFamily: 'Pretendard, sans-serif',
+                            }}
+                        >
+                            {formattedDate}
+                        </h2>
                         <EmotionBar
                             emotions={transformEmotion(selectedDiary.emotion)}
                         />
@@ -506,6 +513,7 @@ const Calendar = () => {
                                 marginTop: '10px',
                                 fontSize: '14px',
                                 lineHeight: '1.6',
+                                fontFamily: 'Pretendard, sans-serif',
                             }}
                         >
                             {selectedDiary.summary
