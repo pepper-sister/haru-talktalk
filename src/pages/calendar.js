@@ -12,9 +12,26 @@ const Calendar = () => {
     const [isImageLoading, setIsImageLoading] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [messages, setMessages] = useState([]);
+    const [emotionLabelFontSize, setEmotionLabelFontSize] = useState('11px');
 
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, []);
+
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth < 380) {
+                setEmotionLabelFontSize('8px');
+            } else {
+                setEmotionLabelFontSize('11px');
+            }
+        };
+
+        handleResize();
+
+        window.addEventListener('resize', handleResize);
+
+        return () => window.removeEventListener('resize', handleResize);
     }, []);
 
     const formattedDate = date.toLocaleDateString('ko-KR', {
@@ -82,7 +99,7 @@ const Calendar = () => {
             <div
                 style={{
                     marginTop: '10px',
-                    marginBottom: '8px',
+                    marginBottom: '10px',
                     maxWidth: '97%',
                 }}
             >
@@ -94,12 +111,11 @@ const Calendar = () => {
                             style={{
                                 width: `${percent}%`,
                                 textAlign: 'center',
-                                fontSize: '11px',
+                                fontSize: emotionLabelFontSize,
                                 color: emotionColors[emotion],
                                 whiteSpace: 'nowrap',
                                 visibility:
                                     index % 2 === 1 ? 'visible' : 'hidden',
-                                height: '14px',
                             }}
                         >
                             {emotion} {percent.toFixed(1)}%
@@ -138,12 +154,11 @@ const Calendar = () => {
                             style={{
                                 width: `${percent}%`,
                                 textAlign: 'center',
-                                fontSize: '11px',
+                                fontSize: emotionLabelFontSize,
                                 color: emotionColors[emotion],
                                 whiteSpace: 'nowrap',
                                 visibility:
                                     index % 2 === 0 ? 'visible' : 'hidden',
-                                height: '14px',
                             }}
                         >
                             {emotion} {percent.toFixed(1)}%
