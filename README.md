@@ -20,8 +20,8 @@
 
 ### 🗂️ 메인 페이지
 
-<img width="600" alt="메인" src="https://github.com" />
-<img width="600" alt="메인 다크" src="https://github.com" />
+<img width="600" alt="메인" src="https://github.com/user-attachments/assets/cc604730-93b2-415f-ba35-dacdc32bd1b8" />
+<img width="600" alt="메인 다크" src="https://github.com/user-attachments/assets/d1246d14-c842-4166-900f-ab52f534e43b" />
 
 - **React Router 7** 기반 공통 레이아웃(`Header` / `Outlet` / `Footer`) 구조로 화면 관심사 분리
 - 일기 목록 조회 API로 오늘 날짜 기록 유무를 검증해 **하루 1회 기록 제한 안내 모달** 노출
@@ -31,8 +31,8 @@
 
 ### 🪧 로그인 / 회원가입
 
-<img width="600" alt="로그인" src="https://github.com" />
-<img width="600" alt="회원가입" src="https://github.com" />
+<img width="600" alt="로그인" src="https://github.com/user-attachments/assets/46036410-c5db-4d4b-a466-a0feb802ec10" />
+<img width="600" alt="회원가입" src="https://github.com/user-attachments/assets/be7ceb9f-6a60-42f5-823e-321e44f2f23b" />
 
 - **React Context API (`AuthContext`)**와 `localStorage`를 동기화해 새로고침 후에도 로그인 상태 유지
 - 회원가입 입력값 유효성 검증 및 로그인 시 발급받은 JWT를 이후 API 요청의 Bearer 헤더에 적용
@@ -41,7 +41,7 @@
 
 ### 🤖 AI 대화형 일기 작성
 
-<img width="600" alt="AI 대화" src="https://github.com" />
+<img width="600" alt="AI 대화" src="https://github.com/user-attachments/assets/8a2ef2e8-bcf6-4555-96e3-a23d3ccb45fd" />
 
 - 일기 작성 부담을 줄이기 위해 챗봇과 대화하며 하루를 기록하는 인터랙티브 채팅 UI 구현
 - 일정 횟수 이상 대화가 오가면 **"대화 완료" 버튼**이 활성화되며, 서버에서 대화 내용을 요약·감정 분석해 일기로 자동 저장
@@ -50,8 +50,8 @@
 
 ### 📅 감정 캘린더
 
-<img width="600" alt="감정 캘린더" src="https://github.com" />
-<img width="600" alt="날짜별 일기" src="https://github.com" />
+<img width="600" alt="감정 캘린더" src="https://github.com/user-attachments/assets/3deeec3b-39ab-4ab4-aad7-fd982d38247a" />
+<img width="600" alt="날짜별 일기" src="https://github.com/user-attachments/assets/6f93af84-8c63-496a-ab12-4af70e80c09c" />
 
 - `react-calendar`를 커스터마이징해 날짜별 가장 비중이 높은 대표 감정을 캘린더 위에 직관적으로 표시
 - 날짜 선택 시 해당 일의 일기 요약, 세부 감정 비율, AI 생성 이미지, 전체 대화 내역 조회 가능
@@ -61,7 +61,7 @@
 
 ### 📊 감정 분석
 
-<img width="600" alt="월별 감정분석" src="https://github.com" />
+<img width="600" alt="월별 감정분석" src="https://github.com/user-attachments/assets/bfc842b5-7ac8-4148-b177-1e79ef373013" />
 
 - **Recharts**를 활용해 월별 6가지 감정(분노·기쁨·불안·당황·슬픔·상처)의 누적 비율을 막대 및 원형 차트로 시각화
 - 서버에서 전달받은 6차원 감정 배열 데이터를 가공해 해당 월의 대표 감정 요약 리포트 제공
