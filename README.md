@@ -20,35 +20,35 @@
 ### 2-1. 메인 페이지
 서비스 소개와 "하루 기록하기 / 일기 보기" 진입점을 제공합니다. 하루 1회 대화 제한을 두어, 오늘 이미 기록했다면 안내 모달을 띄웁니다. 라이트/다크 모드를 지원합니다.
 
-<!-- [스크린샷 삽입: 메인 페이지] -->
+<img width="600" alt="메인" src="https://github.com/user-attachments/assets/cc604730-93b2-415f-ba35-dacdc32bd1b8" />
+<img width="600" alt="메인 다크" src="https://github.com/user-attachments/assets/d1246d14-c842-4166-900f-ab52f534e43b" />
 
-<!-- [스크린샷 삽입: 다크 모드 메인 페이지] -->
 
 ### 2-2. 회원가입 / 로그인
 JWT 기반 인증입니다. 입력값 검증 후 가입하며, 로그인 시 토큰을 저장해 이후 API 요청에 사용합니다.
 
-<!-- [스크린샷 삽입: 로그인 화면] -->
+<img width="600" alt="로그인" src="https://github.com/user-attachments/assets/46036410-c5db-4d4b-a466-a0feb802ec10" />
+<img width="600" alt="회원가입" src="https://github.com/user-attachments/assets/be7ceb9f-6a60-42f5-823e-321e44f2f23b" />
 
-<!-- [스크린샷 삽입: 회원가입 화면] -->
 
 ### 2-3. AI 대화형 일기 작성
 챗봇과 대화하며 하루를 기록합니다. 일정 횟수 이상 대화하면 "대화 완료" 버튼이 활성화되고, 서버에서 대화를 요약해 일기로 저장합니다.
 
-<!-- [스크린샷 삽입: AI 대화 화면] -->
+<img width="600" alt="AI 대화" src="https://github.com/user-attachments/assets/8a2ef2e8-bcf6-4555-96e3-a23d3ccb45fd" />
 
-<!-- [스크린샷 삽입: 대화 요약 완료 화면] -->
 
 ### 2-4. 감정 캘린더
 날짜별로 가장 강한 감정을 캘린더에 표시하고, 날짜를 선택하면 해당 일의 요약·감정 비율·AI 생성 이미지·대화 내용을 볼 수 있습니다. 일기를 이미지로 저장할 수 있습니다.
 
-<!-- [스크린샷 삽입: 감정 캘린더] -->
+<img width="600" alt="감정 캘린더" src="https://github.com/user-attachments/assets/3deeec3b-39ab-4ab4-aad7-fd982d38247a" />
+<img width="600" alt="날짜별 일기" src="https://github.com/user-attachments/assets/6f93af84-8c63-496a-ab12-4af70e80c09c" />
 
-<!-- [스크린샷 삽입: 날짜별 일기 상세] -->
 
 ### 2-5. 감정 분석
 월별로 6가지 감정(분노·기쁨·불안·당황·슬픔·상처)의 비율을 막대/원형 차트로 보여주고, 해당 월의 대표 감정을 요약합니다.
 
-<!-- [스크린샷 삽입: 감정 분석 차트] -->
+<img width="600" alt="월별 감정분석" src="https://github.com/user-attachments/assets/bfc842b5-7ac8-4148-b177-1e79ef373013" />
+
 
 ---
 
