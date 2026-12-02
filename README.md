@@ -34,7 +34,7 @@
 <img width="600" alt="로그인" src="https://github.com/user-attachments/assets/46036410-c5db-4d4b-a466-a0feb802ec10" />
 <img width="600" alt="회원가입" src="https://github.com/user-attachments/assets/be7ceb9f-6a60-42f5-823e-321e44f2f23b" />
 
-- **React Context API (`AuthContext`)**와 `localStorage`를 동기화해 새로고침 후에도 로그인 상태 유지
+- React Context API (`AuthContext`)와 `localStorage`를 동기화해 새로고침 후에도 로그인 상태 유지
 - 회원가입 입력값 유효성 검증 및 로그인 시 발급받은 JWT를 이후 API 요청의 Bearer 헤더에 적용
 
 ---
