@@ -108,7 +108,7 @@
 
 ```bash
 # 1. 저장소 클론 및 의존성 설치
-git clone https://github.com
+git clone https://github.com/pepper-sister/haru-talktalk.git
 cd haru-talktalk
 yarn install
 
